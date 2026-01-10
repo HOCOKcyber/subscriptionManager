@@ -1,4 +1,4 @@
-package com.hocok.subscriptionmanager.ui.theme
+package com.hocok.subscriptionmanager.presentation.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

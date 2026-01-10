@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">SubscriptionManager</string>
+    <string name="add_first_subscription">Добавьте свою первую подписку, чтобы увидеть ее здесь</string>
+    <string name="month">Месяц</string>
+    <string name="year">Год</string>
+    <string name="period_string">/ %s</string>
+    <string name="currency">%.2f ₽</string>
+    <string name="payment_today">Сегодня</string>
+    <string name="payment_tomorrow">Завтра</string>
+    <string name="upcoming_payments">Предстоящие платежи</string>
+    <string name="my_subscriptions">Мои подписки</string>
+    <string name="payment_other">Через: %d дн.</string>
+    <string name="date">Дата</string>
+    <string name="choose_date">Выбрать дату</string>
+    <string name="day_before">день</string>
+    <string name="three_day_before">три дня\n</string>
+    <string name="week_before">неделю</string>
+    <string name="enter_category">Введите категорию</string>
+    <string name="cycle">Частота</string>
+    <string name="remind">Напомпить за</string>
+    <string name="enter_coast">Введите стоимость</string>
+    <string name="create_subscription">Создание новой подписки</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Закрыть</string>
+    <string name="ok">Сохранить</string>
 </resources>

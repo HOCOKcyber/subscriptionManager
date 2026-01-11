@@ -4,6 +4,8 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 
     kotlin("plugin.serialization") version "2.3.0"
+    id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android")
 }
 
 android {
@@ -69,7 +71,16 @@ dependencies {
 //   Serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
 //    ViewModel
-
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.0")
+//    Room
+    val room_version = "2.8.4"
+    implementation("androidx.room:room-runtime:$room_version")
+    ksp("androidx.room:room-compiler:$room_version")
+    implementation("androidx.room:room-ktx:$room_version")
+//   Hilt
+    val hilt_verison = "2.57.1"
+    implementation("com.google.dagger:hilt-android:$hilt_verison")
+    ksp("com.google.dagger:hilt-android-compiler:$hilt_verison")
+    implementation("androidx.hilt:hilt-navigation-compose:1.3.0")
 
 }

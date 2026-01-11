@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.Displayable
@@ -46,7 +47,7 @@ import java.util.Locale
 fun CreateSubscription(
     onBack: () -> Unit,
 ) {
-    val viewModel = viewModel<CreateViewModel>()
+    val viewModel = hiltViewModel<CreateViewModel>()
     val state by viewModel.state.collectAsState()
 
     Scaffold {innerPadding ->
@@ -90,7 +91,7 @@ fun CreateSubscription(
                 modifier = paddingModifier
             ) {
                 DatePickerModal(
-                    selectedDate = state.date,
+                    selectedDate = state.date?.let{ convertMillisToDate(it)} ?: "",
                     onConfirm = {viewModel.event(CreateEvent.ChangeDate(it))}
                 )
             }
@@ -116,7 +117,10 @@ fun CreateSubscription(
             }
             Spacer(Modifier.weight(1f))
             Button(
-                onClick = onBack,
+                onClick = {
+                    viewModel.event(CreateEvent.OnSave)
+                    onBack
+                },
                 modifier = paddingModifier
             ) {
                 Text(
@@ -218,6 +222,11 @@ private fun <T: Displayable> DropdownPicker(
             }
         }
     }
+}
+
+private fun convertMillisToDate(millis: Long): String {
+    val formatter = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault())
+    return formatter.format(Date(millis))
 }
 
 @Preview

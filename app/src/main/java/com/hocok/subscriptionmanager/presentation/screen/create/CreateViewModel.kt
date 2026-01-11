@@ -1,15 +1,23 @@
 package com.hocok.subscriptionmanager.presentation.screen.create
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
+import com.hocok.subscriptionmanager.domain.usecase.SaveSubscription
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import javax.inject.Inject
 
-class CreateViewModel: ViewModel() {
+@HiltViewModel
+class CreateViewModel @Inject constructor(
+    private val saveSubscription: SaveSubscription
+): ViewModel() {
 
     private val _state = MutableStateFlow(CreateState())
     val state = _state.asStateFlow()
@@ -23,8 +31,7 @@ class CreateViewModel: ViewModel() {
                 _state.value = _state.value.copy(coast = event.newCoast)
             }
             is CreateEvent.ChangeDate -> {
-                val newDate = event.mils?.let { convertMillisToDate(it) } ?: ""
-                _state.value = _state.value.copy(date = newDate)
+                _state.value = _state.value.copy(date = event.mils)
             }
             is CreateEvent.ChangeCycle -> {
                 _state.value = _state.value.copy(cycle = event.newCycle)
@@ -33,16 +40,17 @@ class CreateViewModel: ViewModel() {
                 _state.value = _state.value.copy(reminder = event.newReminder)
             }
             is CreateEvent.OnSave -> {
-
+                viewModelScope.launch {
+                    saveSubscription(_state.value)
+                }
             }
         }
     }
-
 }
 
 data class CreateState(
     val category: String = "",
-    val date: String = "",
+    val date: Long? = null,
     val coast: String = "",
     val cycle: SubscriptionPeriod = SubscriptionPeriod.MONTH,
     val reminder: SubscriptionReminder = SubscriptionReminder.DAY_BEFORE,
@@ -55,9 +63,4 @@ sealed class CreateEvent(){
     data class ChangeCycle(val newCycle: SubscriptionPeriod): CreateEvent()
     data class ChangeReminder(val newReminder: SubscriptionReminder): CreateEvent()
     object OnSave : CreateEvent()
-}
-
-fun convertMillisToDate(millis: Long): String {
-    val formatter = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault())
-    return formatter.format(Date(millis))
 }

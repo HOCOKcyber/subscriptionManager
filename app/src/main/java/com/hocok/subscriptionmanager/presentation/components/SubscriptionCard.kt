@@ -35,7 +35,8 @@ fun SubscriptionCard(
             modifier = Modifier.padding(16.dp)
         ) {
             Image(
-                painter = painterResource(subscription.icon),
+//                TODO("Create norm icon")
+                painter = painterResource(R.drawable.money),
                 contentDescription = null,
                 modifier = Modifier.size(70.dp)
                     .padding(end = 12.dp)

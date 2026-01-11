@@ -1,0 +1,62 @@
+package com.hocok.subscriptionmanager.core
+
+import android.content.Context
+import com.hocok.subscriptionmanager.data.DbRepositoryImp
+import com.hocok.subscriptionmanager.data.SubscriptionDao
+import com.hocok.subscriptionmanager.data.SubscriptionDb
+import com.hocok.subscriptionmanager.domain.repository.DbRepository
+import com.hocok.subscriptionmanager.domain.usecase.GetAllSubscription
+import com.hocok.subscriptionmanager.domain.usecase.SaveSubscription
+import dagger.Binds
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+class DependencyModule {
+
+    @Provides
+    @Singleton
+    fun provideDb(
+        @ApplicationContext context: Context
+    ): SubscriptionDb {
+        return SubscriptionDb.getInstance(context)
+    }
+
+    @Provides
+    fun provideDao(
+        db: SubscriptionDb
+    ): SubscriptionDao{
+        return db.getDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideRepository(
+        dao: SubscriptionDao
+    ): DbRepository{
+        return DbRepositoryImp(dao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideCreateSubscriptionUseCase(
+        repository: DbRepository
+    ): SaveSubscription{
+        return SaveSubscription(repository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideGetAllSubscriptionUseCase(
+        repository: DbRepository
+    ): GetAllSubscription{
+        return GetAllSubscription(repository)
+    }
+
+
+}

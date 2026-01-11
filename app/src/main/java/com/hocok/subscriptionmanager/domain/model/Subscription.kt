@@ -1,27 +1,38 @@
 package com.hocok.subscriptionmanager.domain.model
 
+import android.graphics.Bitmap
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
+import androidx.room.Entity
+import androidx.room.Ignore
+import androidx.room.PrimaryKey
 import com.hocok.subscriptionmanager.R
 import java.util.Date
 
+@Entity
 data class Subscription(
-    val id: Int,
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
     val coast: Double,
-    @DrawableRes val icon: Int,
+//     TODO("Create norm icon")
+//    val icon: Bitmap,
     val category: String,
     val period: SubscriptionPeriod,
-    val lastPayment: Date,
-    val nextPaymentInDay: Int,
-    val reminder: SubscriptionReminder
+    val lastPayment: Long,
+    val nextPayment: Long,
+    val reminder: SubscriptionReminder,
 ){
+    val nextPaymentInDay: Int
+        get() = calculateNextPayment()
+
+    private fun calculateNextPayment() = 0
     companion object{
         val EXAMPLE_DATA = listOf<Subscription>(
-            Subscription(id = 0, coast = 100.0, icon = R.drawable.money, category = "Netflix",
-                period = SubscriptionPeriod.MONTH, nextPaymentInDay = 1, lastPayment = Date(), reminder = SubscriptionReminder.DAY_BEFORE),
-            Subscription(id = 1, coast = 20.0, icon = R.drawable.money, category = "Spotify",
-                period = SubscriptionPeriod.YEAR, nextPaymentInDay = 20, lastPayment = Date(), reminder = SubscriptionReminder.THREE_DAY_BEFORE),
+            Subscription(id = 0, coast = 100.0, category = "Netflix",
+                period = SubscriptionPeriod.MONTH, lastPayment = 0, reminder = SubscriptionReminder.DAY_BEFORE),
+            Subscription(id = 1, coast = 20.0, category = "Spotify",
+                period = SubscriptionPeriod.YEAR, lastPayment = 0, reminder = SubscriptionReminder.THREE_DAY_BEFORE),
         )
     }
 

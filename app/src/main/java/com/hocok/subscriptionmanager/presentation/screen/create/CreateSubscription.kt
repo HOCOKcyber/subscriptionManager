@@ -21,6 +21,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,11 +33,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hocok.subscriptionmanager.R
+import com.hocok.subscriptionmanager.domain.model.DateMilsManager
 import com.hocok.subscriptionmanager.domain.model.Displayable
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
+import com.hocok.subscriptionmanager.presentation.screen.detail.DetailEvent
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -46,9 +50,16 @@ import java.util.Locale
 @Composable
 fun CreateSubscription(
     onBack: () -> Unit,
+    id: Int?
 ) {
     val viewModel = hiltViewModel<CreateViewModel>()
     val state by viewModel.state.collectAsState()
+
+    id?.let {
+        LaunchedEffect(true) {
+            viewModel.event(CreateEvent.LoadSubscriptionById(it))
+        }
+    }
 
     Scaffold {innerPadding ->
         Column(
@@ -91,7 +102,7 @@ fun CreateSubscription(
                 modifier = paddingModifier
             ) {
                 DatePickerModal(
-                    selectedDate = state.date?.let{ convertMillisToDate(it)} ?: "",
+                    selectedDate = state.date?.let{ DateMilsManager.convertMillisToDate(it)} ?: "",
                     onConfirm = {viewModel.event(CreateEvent.ChangeDate(it))}
                 )
             }
@@ -224,15 +235,13 @@ private fun <T: Displayable> DropdownPicker(
     }
 }
 
-private fun convertMillisToDate(millis: Long): String {
-    val formatter = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault())
-    return formatter.format(Date(millis))
-}
-
 @Preview
 @Composable
 fun CreateSubscriptionPreview(){
     SubscriptionManagerTheme {
-        CreateSubscription(onBack = {})
+        CreateSubscription(
+            onBack = {},
+            id = null,
+            )
     }
 }

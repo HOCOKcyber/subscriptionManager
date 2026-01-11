@@ -30,4 +30,7 @@ interface SubscriptionDao {
               AND nextPayment <= :endMonthMils
     """)
     fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>
+
+    @Query("SELECT * FROM subscription WHERE id = :id")
+    fun getSubscriptionById(id: Int): Flow<Subscription>
 }

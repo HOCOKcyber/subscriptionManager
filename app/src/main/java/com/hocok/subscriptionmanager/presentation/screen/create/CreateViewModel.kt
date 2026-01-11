@@ -4,10 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
+import com.hocok.subscriptionmanager.domain.model.toCreateState
+import com.hocok.subscriptionmanager.domain.usecase.GetSubscriptionById
 import com.hocok.subscriptionmanager.domain.usecase.SaveSubscription
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.compose
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -16,7 +19,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class CreateViewModel @Inject constructor(
-    private val saveSubscription: SaveSubscription
+    private val saveSubscription: SaveSubscription,
+    private val getSubscriptionById: GetSubscriptionById
 ): ViewModel() {
 
     private val _state = MutableStateFlow(CreateState())
@@ -44,11 +48,19 @@ class CreateViewModel @Inject constructor(
                     saveSubscription(_state.value)
                 }
             }
+            is CreateEvent.LoadSubscriptionById -> {
+                viewModelScope.launch {
+                    getSubscriptionById(event.id).collect {
+                        _state.value = it.toCreateState()
+                    }
+                }
+            }
         }
     }
 }
 
 data class CreateState(
+    val id: Int? = null,
     val category: String = "",
     val date: Long? = null,
     val coast: String = "",
@@ -62,5 +74,6 @@ sealed class CreateEvent(){
     data class ChangeCoast(val newCoast: String): CreateEvent()
     data class ChangeCycle(val newCycle: SubscriptionPeriod): CreateEvent()
     data class ChangeReminder(val newReminder: SubscriptionReminder): CreateEvent()
+    data class LoadSubscriptionById(val id: Int): CreateEvent()
     object OnSave : CreateEvent()
 }

@@ -8,7 +8,7 @@ sealed class Route {
     object Home: Route(), NavKey
 
     @Serializable
-    object Create: Route(), NavKey
+    data class Edit(val id: Int? = null): Route(), NavKey
 
     @Serializable
     data class Detail(val id: Int): Route(), NavKey

@@ -40,7 +40,8 @@ import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 
 @Composable
 fun HomePage(
-    toCreateSubscription: () -> Unit
+    toCreateSubscription: () -> Unit,
+    toDetail: (id: Int) -> Unit,
 ){
     val viewmodel = hiltViewModel<HomeViewModel>()
     val state by viewmodel.state.collectAsState()
@@ -59,7 +60,8 @@ fun HomePage(
             is HomeState.HomeContent -> {
                 HomeContent(
                     innerPadding = innerPadding,
-                    state = (state as HomeState.HomeContent)
+                    state = (state as HomeState.HomeContent),
+                    toDetail = toDetail
                 )
             }
         }
@@ -88,6 +90,7 @@ private fun EmptyHome(){
 @Composable
 private fun HomeContent(
     state: HomeState.HomeContent,
+    toDetail: (id: Int) -> Unit,
     innerPadding: PaddingValues = PaddingValues(0.dp),
 ){
     Column(
@@ -108,7 +111,9 @@ private fun HomeContent(
             items(state.upcomingPayments){
                 UpcomingSubscriptionCard(
                     it,
-                    modifier = Modifier.padding(end = 16.dp)
+                    modifier = Modifier.padding(end = 16.dp).clickable{
+                        toDetail(it.id)
+                    },
                 )
             }
         }
@@ -123,7 +128,9 @@ private fun HomeContent(
             items(state.allSubscription){
                 SubscriptionCard(
                     it,
-                    modifier = Modifier.padding(bottom = 16.dp)
+                    modifier = Modifier.padding(bottom = 16.dp).clickable{
+                        toDetail(it.id)
+                    }
                 )
             }
         }
@@ -164,7 +171,8 @@ private fun SubscriptionFloatingButton(
 private fun HomePagePreview(){
     SubscriptionManagerTheme {
         HomePage(
-            toCreateSubscription = {}
+            toCreateSubscription = {},
+            toDetail = {}
         )
     }
 }

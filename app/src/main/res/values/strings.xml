@@ -13,7 +13,7 @@
     <string name="date">Дата</string>
     <string name="choose_date">Выбрать дату</string>
     <string name="day_before">день</string>
-    <string name="three_day_before">три дня\n</string>
+    <string name="three_day_before">три дня</string>
     <string name="week_before">неделю</string>
     <string name="enter_category">Введите категорию</string>
     <string name="cycle">Частота</string>
@@ -24,4 +24,8 @@
     <string name="cancel">Закрыть</string>
     <string name="ok">Сохранить</string>
     <string name="monthly_amount">Общая сумма за этот месяц</string>
+    <string name="date_last_payment">Дата последней оплаты</string>
+    <string name="date_next_payment">Дата следующей оплаты</string>
+    <string name="edit">Изменить</string>
+    <string name="back">Назад</string>
 </resources>

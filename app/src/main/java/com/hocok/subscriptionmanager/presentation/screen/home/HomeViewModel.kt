@@ -26,29 +26,25 @@ class HomeViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            viewModelScope.launch {
-                val allSubscriptionsFlow = getAllSubscriptionUseCase()
-                val monthlyAmountFlow = getMonthlyAmount()
-                val upcomingFlow = getUpcomingSubscription()
+            val allSubscriptionsFlow = getAllSubscriptionUseCase()
+            val monthlyAmountFlow = getMonthlyAmount()
+            val upcomingFlow = getUpcomingSubscription()
 
-                combine(
-                    allSubscriptionsFlow,
-                    monthlyAmountFlow,
-                    upcomingFlow
-                ) { subscriptions, monthlyAmount, upcomingPayments ->
-                    Triple(subscriptions, monthlyAmount, upcomingPayments)
-                }.collect { (subscriptions, monthlyAmount, upcomingPayments) ->
-                    if (subscriptions.isEmpty()) {
-                        _state.value = HomeState.EmptyDB
-                    } else {
-                        Log.d("HOME PAGE UPDATE", "Update")
-                        Log.d("HOME PAGE UPDATE", "$monthlyAmount")
-                        _state.value = HomeState.HomeContent(
-                            allSubscription = subscriptions,
-                            monthlyAmount = monthlyAmount,
-                            upcomingPayments = upcomingPayments
-                        )
-                    }
+            combine(
+                allSubscriptionsFlow,
+                monthlyAmountFlow,
+                upcomingFlow
+            ) { subscriptions, monthlyAmount, upcomingPayments ->
+                Triple(subscriptions, monthlyAmount, upcomingPayments)
+            }.collect { (subscriptions, monthlyAmount, upcomingPayments) ->
+                if (subscriptions.isEmpty()) {
+                    _state.value = HomeState.EmptyDB
+                } else {
+                    _state.value = HomeState.HomeContent(
+                        allSubscription = subscriptions,
+                        monthlyAmount = monthlyAmount,
+                        upcomingPayments = upcomingPayments
+                    )
                 }
             }
         }

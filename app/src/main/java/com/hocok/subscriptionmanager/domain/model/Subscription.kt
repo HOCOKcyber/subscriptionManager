@@ -8,6 +8,7 @@ import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import com.hocok.subscriptionmanager.R
+import java.util.Calendar
 import java.util.Date
 
 @Entity
@@ -26,20 +27,20 @@ data class Subscription(
     val nextPaymentInDay: Int
         get() = calculateNextPayment()
 
-    private fun calculateNextPayment() = 0
+    private fun calculateNextPayment() = ((nextPayment - Calendar.getInstance().timeInMillis) / 1000 / 60 / 60 / 24).toInt() + 1
     companion object{
         val EXAMPLE_DATA = listOf<Subscription>(
             Subscription(id = 0, coast = 100.0, category = "Netflix",
-                period = SubscriptionPeriod.MONTH, lastPayment = 0, reminder = SubscriptionReminder.DAY_BEFORE),
+                period = SubscriptionPeriod.MONTH, lastPayment = 0, reminder = SubscriptionReminder.DAY_BEFORE, nextPayment = 0),
             Subscription(id = 1, coast = 20.0, category = "Spotify",
-                period = SubscriptionPeriod.YEAR, lastPayment = 0, reminder = SubscriptionReminder.THREE_DAY_BEFORE),
+                period = SubscriptionPeriod.YEAR, lastPayment = 0, reminder = SubscriptionReminder.THREE_DAY_BEFORE, nextPayment = 0),
         )
     }
 
     fun getTextIdNextPayment(): Int{
         return when(nextPaymentInDay){
-            1 -> R.string.payment_today
-            2 -> R.string.payment_tomorrow
+            0 -> R.string.payment_today
+            1 -> R.string.payment_tomorrow
             else -> R.string.payment_other
         }
     }

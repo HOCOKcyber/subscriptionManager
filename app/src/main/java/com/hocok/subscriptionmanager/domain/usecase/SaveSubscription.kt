@@ -43,5 +43,5 @@ fun calculateNextPayMils(milliseconds: Long, period: SubscriptionPeriod): Long {
     }
     val days = if (period == SubscriptionPeriod.MONTH) calendar.getActualMaximum(Calendar.DAY_OF_MONTH)
             else if (calendar.isLeapYear(calendar.get(Calendar.YEAR))) 366 else 365
-    return (days * 24 * 60 * 60 * 1000).toLong()
+    return days.toLong() * 24 * 60 * 60 * 1000 + milliseconds
 }

@@ -119,7 +119,7 @@ fun CreateSubscription(
             Button(
                 onClick = {
                     viewModel.event(CreateEvent.OnSave)
-                    onBack
+                    onBack()
                 },
                 modifier = paddingModifier
             ) {

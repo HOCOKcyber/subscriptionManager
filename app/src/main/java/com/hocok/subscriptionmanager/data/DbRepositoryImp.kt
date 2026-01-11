@@ -14,4 +14,12 @@ class DbRepositoryImp(
     override suspend fun insertSubscription(item: Subscription) {
         return dao.insertSubscription(item)
     }
+
+    override suspend fun getUpcomingPayments(): Flow<List<Subscription>> {
+        return dao.getUpcomingPayments()
+    }
+
+    override suspend fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double> {
+        return dao.getMonthlyAmounts(startMonthMils, endMonthMils)
+    }
 }

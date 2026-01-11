@@ -14,4 +14,20 @@ interface SubscriptionDao {
 
     @Query("SELECT * FROM subscription")
     fun getAllSubscription(): Flow<List<Subscription>>
+
+    @Query("""
+        SELECT * FROM subscription 
+        WHERE nextPayment = (
+            SELECT MIN(nextPayment) FROM subscription
+        )
+    """)
+    fun getUpcomingPayments() : Flow<List<Subscription>>
+
+    @Query("""
+        SELECT COALESCE(SUM(coast), 0) 
+            FROM subscription
+            WHERE nextPayment >= :startMonthMils 
+              AND nextPayment <= :endMonthMils
+    """)
+    fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>
 }

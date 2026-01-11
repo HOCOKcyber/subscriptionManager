@@ -23,4 +23,5 @@
     <string name="save">Сохранить</string>
     <string name="cancel">Закрыть</string>
     <string name="ok">Сохранить</string>
+    <string name="monthly_amount">Общая сумма за этот месяц</string>
 </resources>

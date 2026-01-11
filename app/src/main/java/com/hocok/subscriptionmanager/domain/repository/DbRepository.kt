@@ -7,4 +7,6 @@ interface DbRepository {
 
     suspend fun getAllSubscription(): Flow<List<Subscription>>
     suspend fun insertSubscription(item: Subscription)
+    suspend fun getUpcomingPayments(): Flow<List<Subscription>>
+    suspend fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>
 }

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -21,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -30,6 +32,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.Subscription
+import com.hocok.subscriptionmanager.domain.usecase.GetMonthlyAmount
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionCard
 import com.hocok.subscriptionmanager.presentation.components.UpcomingSubscriptionCard
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
@@ -56,7 +59,7 @@ fun HomePage(
             is HomeState.HomeContent -> {
                 HomeContent(
                     innerPadding = innerPadding,
-                    state = (state as HomeState.HomeContent).allSubscription
+                    state = (state as HomeState.HomeContent)
                 )
             }
         }
@@ -84,7 +87,7 @@ private fun EmptyHome(){
 
 @Composable
 private fun HomeContent(
-    state: List<Subscription>,
+    state: HomeState.HomeContent,
     innerPadding: PaddingValues = PaddingValues(0.dp),
 ){
     Column(
@@ -92,6 +95,9 @@ private fun HomeContent(
             .padding(innerPadding)
             .padding(horizontal = 24.dp)
     ) {
+        MonthlyAmountCard(
+            amount = state.monthlyAmount
+        )
         Text(
             text = stringResource(R.string.upcoming_payments),
             modifier = Modifier.padding(bottom = 18.dp)
@@ -99,7 +105,7 @@ private fun HomeContent(
         LazyRow(
             modifier = Modifier.padding(bottom = 24.dp)
         ){
-            items(state){
+            items(state.upcomingPayments){
                 UpcomingSubscriptionCard(
                     it,
                     modifier = Modifier.padding(end = 16.dp)
@@ -114,13 +120,31 @@ private fun HomeContent(
             modifier = Modifier
                 .padding(innerPadding)
         ) {
-            items(state){
+            items(state.allSubscription){
                 SubscriptionCard(
                     it,
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
             }
         }
+    }
+}
+
+@Composable
+fun MonthlyAmountCard(
+    amount: Double,
+    modifier: Modifier = Modifier
+){
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = amount.toString(),
+        )
+        Text(
+            text = stringResource(R.string.monthly_amount)
+        )
     }
 }
 

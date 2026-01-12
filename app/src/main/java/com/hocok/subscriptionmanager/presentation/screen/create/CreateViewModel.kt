@@ -10,11 +10,7 @@ import com.hocok.subscriptionmanager.domain.usecase.SaveSubscription
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.compose
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
@@ -48,6 +44,8 @@ class CreateViewModel @Inject constructor(
                     saveSubscription(_state.value)
                 }
             }
+
+//            Если это edit, а не create
             is CreateEvent.LoadSubscriptionById -> {
                 viewModelScope.launch {
                     getSubscriptionById(event.id).collect {

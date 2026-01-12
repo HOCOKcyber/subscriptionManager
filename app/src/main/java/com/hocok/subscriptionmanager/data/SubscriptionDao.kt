@@ -4,33 +4,44 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.hocok.subscriptionmanager.domain.model.Subscription
+import androidx.room.Transaction
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionWithIcon
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface SubscriptionDao {
+
+    @Transaction
+    @Query("SELECT * FROM subscriptionentity")
+    fun getAllSubscription(): Flow<List<SubscriptionWithIcon>>
+
+    @Transaction
+    @Query("SELECT * FROM subscriptionentity WHERE id = :id")
+    fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon>
+
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertSubscription(item: Subscription)
+    suspend fun insertSubscription(subscription: SubscriptionEntity)
 
-    @Query("SELECT * FROM subscription")
-    fun getAllSubscription(): Flow<List<Subscription>>
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSubscriptionIcon(icon: SubscriptionIconEntity): Long
 
+    @Transaction
     @Query("""
-        SELECT * FROM subscription 
+        SELECT * FROM SubscriptionEntity 
         WHERE nextPayment = (
-            SELECT MIN(nextPayment) FROM subscription
+            SELECT MIN(nextPayment) FROM SubscriptionEntity
         )
     """)
-    fun getUpcomingPayments() : Flow<List<Subscription>>
+    fun getUpcomingPayments() : Flow<List<SubscriptionWithIcon>>
 
     @Query("""
         SELECT COALESCE(SUM(coast), 0) 
-            FROM subscription
+            FROM SubscriptionEntity
             WHERE nextPayment >= :startMonthMils 
               AND nextPayment <= :endMonthMils
     """)
     fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>
-
-    @Query("SELECT * FROM subscription WHERE id = :id")
-    fun getSubscriptionById(id: Int): Flow<Subscription>
 }

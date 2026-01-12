@@ -33,18 +33,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.DateMilsManager
 import com.hocok.subscriptionmanager.domain.model.Displayable
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
-import com.hocok.subscriptionmanager.presentation.screen.detail.DetailEvent
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 
 @Composable

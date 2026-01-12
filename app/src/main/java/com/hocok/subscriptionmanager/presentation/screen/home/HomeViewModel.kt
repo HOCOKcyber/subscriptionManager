@@ -1,6 +1,5 @@
 package com.hocok.subscriptionmanager.presentation.screen.home
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hocok.subscriptionmanager.domain.model.Subscription

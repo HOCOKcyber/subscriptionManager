@@ -10,7 +10,8 @@ fun Subscription.toDetailState() =
         lastPayment = DateMilsManager.convertMillisToDate(lastPayment),
         nextPayment = DateMilsManager.convertMillisToDate(nextPayment),
         period = period,
-        reminder = reminder
+        reminder = reminder,
+        icon = icon
     )
 
 fun Subscription.toCreateState() =
@@ -22,18 +23,3 @@ fun Subscription.toCreateState() =
         cycle = period,
         reminder = reminder
     )
-
-fun CreateState.toSubscription(): Subscription{
-
-    val nextPayment = DateMilsManager.calculateNextPayMils(date ?: 0, cycle)
-
-    return Subscription(
-        id = id ?: 0,
-        category = category,
-        coast = coast.toDouble(),
-        period = cycle,
-        reminder = reminder,
-        lastPayment = date ?: 0,
-        nextPayment = nextPayment
-    )
-}

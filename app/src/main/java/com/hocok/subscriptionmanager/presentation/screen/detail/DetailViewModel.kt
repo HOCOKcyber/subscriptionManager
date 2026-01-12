@@ -2,6 +2,8 @@ package com.hocok.subscriptionmanager.presentation.screen.detail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.hocok.subscriptionmanager.R
+import com.hocok.subscriptionmanager.domain.model.SubscriptionIcon
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
 import com.hocok.subscriptionmanager.domain.model.toDetailState
@@ -38,6 +40,7 @@ data class DetailState(
     val nextPayment: String = "",
     val period: SubscriptionPeriod = SubscriptionPeriod.MONTH,
     val reminder: SubscriptionReminder = SubscriptionReminder.DAY_BEFORE,
+    val icon: SubscriptionIcon = SubscriptionIcon.StandardIcon(resId = R.drawable.ic_launcher_background),
 )
 
 sealed class DetailEvent(){

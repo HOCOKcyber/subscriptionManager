@@ -1,12 +1,12 @@
 package com.hocok.subscriptionmanager.presentation.screen.detail
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -16,14 +16,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hocok.subscriptionmanager.R
+import com.hocok.subscriptionmanager.domain.model.SubscriptionIcon
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
+import com.hocok.subscriptionmanager.presentation.components.SubscriptionIconView
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 
 @Composable
@@ -53,6 +54,7 @@ fun DetailSubscription(
             SubscriptionPreview(
                 category = state.category,
                 coast = state.coast,
+                icon = state.icon,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
             SubscriptionDetail(
@@ -77,6 +79,7 @@ fun DetailSubscription(
 private fun SubscriptionPreview(
     category: String,
     coast: Double,
+    icon: SubscriptionIcon,
     modifier: Modifier = Modifier
 ){
     Row(
@@ -85,9 +88,9 @@ private fun SubscriptionPreview(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column {
-            Image(
-                painter = painterResource(R.drawable.money),
-                contentDescription = null
+            SubscriptionIconView(
+                icon = icon,
+                modifier = Modifier.size(100.dp)
             )
             Text(
                 text = category

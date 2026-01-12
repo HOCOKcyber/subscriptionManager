@@ -1,12 +1,17 @@
 package com.hocok.subscriptionmanager.domain.repository
 
-import com.hocok.subscriptionmanager.domain.model.Subscription
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionWithIcon
 import kotlinx.coroutines.flow.Flow
 
 interface DbRepository {
-    suspend fun getAllSubscription(): Flow<List<Subscription>>
-    suspend fun insertSubscription(item: Subscription)
-    suspend fun getUpcomingPayments(): Flow<List<Subscription>>
-    suspend fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>
-    suspend fun getSubscriptionById(id: Int): Flow<Subscription>
+    fun getSubscriptions(): Flow<List<SubscriptionWithIcon>>
+    fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon>
+
+    suspend fun insertSubscription(subscription: SubscriptionEntity)
+    suspend fun insertSubscriptionIcon(icon: SubscriptionIconEntity): Long
+
+    fun getUpcomingPayments(): Flow<List<SubscriptionWithIcon>>
+    fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>
 }

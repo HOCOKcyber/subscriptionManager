@@ -1,29 +1,41 @@
 package com.hocok.subscriptionmanager.data
 
 import com.hocok.subscriptionmanager.domain.model.Subscription
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionWithIcon
 import com.hocok.subscriptionmanager.domain.repository.DbRepository
 import kotlinx.coroutines.flow.Flow
 
 class DbRepositoryImp(
     private val dao: SubscriptionDao
 ): DbRepository {
-    override suspend fun getAllSubscription(): Flow<List<Subscription>> {
+//    ПОЛУЧЕНИЕ
+    override fun getSubscriptions(): Flow<List<SubscriptionWithIcon>> {
         return dao.getAllSubscription()
     }
 
-    override suspend fun insertSubscription(item: Subscription) {
-        return dao.insertSubscription(item)
+    override fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon> {
+        return dao.getSubscriptionById(id)
     }
 
-    override suspend fun getUpcomingPayments(): Flow<List<Subscription>> {
+//    ВСТАВКА
+
+    override suspend fun insertSubscription(subscription: SubscriptionEntity) {
+        return dao.insertSubscription(subscription)
+    }
+
+    override suspend fun insertSubscriptionIcon(icon: SubscriptionIconEntity): Long {
+        return dao.insertSubscriptionIcon(icon)
+    }
+
+//    БИЗНЕС ЛОГИКА
+
+    override fun getUpcomingPayments(): Flow<List<SubscriptionWithIcon>> {
         return dao.getUpcomingPayments()
     }
 
-    override suspend fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double> {
+    override fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double> {
         return dao.getMonthlyAmounts(startMonthMils, endMonthMils)
-    }
-
-    override suspend fun getSubscriptionById(id: Int): Flow<Subscription> {
-        return dao.getSubscriptionById(id)
     }
 }

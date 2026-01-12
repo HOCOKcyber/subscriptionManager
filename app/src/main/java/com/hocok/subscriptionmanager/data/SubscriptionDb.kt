@@ -4,10 +4,11 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.hocok.subscriptionmanager.domain.model.Subscription
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
 
 @Database(
-    entities = [Subscription::class],
+    entities = [SubscriptionEntity::class, SubscriptionIconEntity::class],
     version = 1,
     exportSchema = false
 )

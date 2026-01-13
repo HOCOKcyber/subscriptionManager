@@ -20,9 +20,9 @@ data class Subscription(
 
     companion object{
         val EXAMPLE_DATA = listOf<Subscription>(
-            Subscription(id = 0, coast = 100.0, category = "Netflix", icon = SubscriptionIcon.StandardIcon(R.drawable.money),
+            Subscription(id = 0, coast = 100.0, category = "Netflix", icon = SubscriptionIcon.StandardIcon(_id = 0,R.drawable.money),
                 period = SubscriptionPeriod.MONTH, lastPayment = 0, reminder = SubscriptionReminder.DAY_BEFORE, nextPayment = 0),
-            Subscription(id = 1, coast = 20.0, category = "Spotify", icon = SubscriptionIcon.GenerateIcon('T', Color.YELLOW),
+            Subscription(id = 1, coast = 20.0, category = "Spotify", icon = SubscriptionIcon.GenerateIcon(_id = 0,'T', Color.YELLOW),
                 period = SubscriptionPeriod.YEAR, lastPayment = 0, reminder = SubscriptionReminder.THREE_DAY_BEFORE, nextPayment = 0),
         )
     }

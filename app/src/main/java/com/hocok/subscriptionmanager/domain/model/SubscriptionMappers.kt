@@ -18,6 +18,7 @@ fun Subscription.toDetailState() =
 fun Subscription.toCreateState() =
     CreateState(
         id = id,
+        iconId = icon.id,
         category = category,
         date = lastPayment,
         coast = coast.toString(),

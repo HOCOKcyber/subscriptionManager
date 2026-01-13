@@ -40,7 +40,7 @@ data class DetailState(
     val nextPayment: String = "",
     val period: SubscriptionPeriod = SubscriptionPeriod.MONTH,
     val reminder: SubscriptionReminder = SubscriptionReminder.DAY_BEFORE,
-    val icon: SubscriptionIcon = SubscriptionIcon.StandardIcon(resId = R.drawable.ic_launcher_background),
+    val icon: SubscriptionIcon = SubscriptionIcon.StandardIcon(_id = 0, resId = R.drawable.ic_launcher_background),
 )
 
 sealed class DetailEvent(){

@@ -7,9 +7,9 @@ import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
 import kotlin.text.first
 
 
-sealed class SubscriptionIcon(){
-    data class StandardIcon(val resId: Int): SubscriptionIcon()
-    data class GenerateIcon(val letter: Char, val background: Int): SubscriptionIcon()
+sealed class SubscriptionIcon(val id: Int){
+    data class StandardIcon(private val _id: Int, val resId: Int): SubscriptionIcon(_id)
+    data class GenerateIcon(private val _id: Int, val letter: Char, val background: Int): SubscriptionIcon(_id)
 
     companion object{
         val availableIcons = mapOf(
@@ -30,12 +30,14 @@ fun SubscriptionIcon.toSubscriptionIconEntity() =
     when(this){
         is SubscriptionIcon.StandardIcon -> {
             SubscriptionIconEntity(
+                id = id,
                 type = SubscriptionIconEntity.Companion.IconType.STANDARD,
                 resId = resId
             )
         }
         is SubscriptionIcon.GenerateIcon -> {
             SubscriptionIconEntity(
+                id = id,
                 type = SubscriptionIconEntity.Companion.IconType.GENERATE,
                 letter = letter.toString(),
                 background = background

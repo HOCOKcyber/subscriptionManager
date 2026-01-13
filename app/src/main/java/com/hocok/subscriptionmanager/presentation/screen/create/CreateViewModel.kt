@@ -59,6 +59,7 @@ class CreateViewModel @Inject constructor(
 
 data class CreateState(
     val id: Int? = null,
+    val iconId: Int? = null,
     val category: String = "",
     val date: Long? = null,
     val coast: String = "",

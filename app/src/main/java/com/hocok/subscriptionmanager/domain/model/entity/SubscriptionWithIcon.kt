@@ -20,9 +20,9 @@ fun SubscriptionWithIcon.toSubscription(): Subscription{
 
     val mappedIcon =
         if (icon.type == SubscriptionIconEntity.Companion.IconType.STANDARD)
-            SubscriptionIcon.StandardIcon(resId = icon.resId!!)
+            SubscriptionIcon.StandardIcon(_id = icon.id, resId = icon.resId!!)
         else
-            SubscriptionIcon.GenerateIcon(background = icon.background!!, letter = icon.letter!!.first())
+            SubscriptionIcon.GenerateIcon(_id = icon.id, background = icon.background!!, letter = icon.letter!!.first())
 
     return Subscription(
         id = subscription.id,

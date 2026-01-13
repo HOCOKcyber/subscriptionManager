@@ -16,12 +16,14 @@ class SaveSubscription(
         val resId = SubscriptionIcon.availableIcons.getOrDefault(state.category, null)
         val iconEntity = if ( resId == null)
                             SubscriptionIconEntity(
+                                id = state.id ?: 0,
                                 type = SubscriptionIconEntity.Companion.IconType.GENERATE,
                                 letter = state.category.first().toString(),
                                 background = SubscriptionIcon.availableColors.random()
                             )
                         else
                             SubscriptionIconEntity(
+                                id = state.id ?: 0,
                                 type = SubscriptionIconEntity.Companion.IconType.STANDARD,
                                 resId = resId,
                             )

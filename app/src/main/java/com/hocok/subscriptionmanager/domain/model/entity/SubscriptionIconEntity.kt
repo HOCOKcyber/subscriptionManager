@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 data class SubscriptionIconEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val type: IconType,
+    val type: IconType = IconType.STANDARD,
     //    Если иконка есть в res
     val resId: Int? = null,
     //    Если будем создавать иконку
@@ -21,4 +21,3 @@ data class SubscriptionIconEntity(
         }
     }
 }
-

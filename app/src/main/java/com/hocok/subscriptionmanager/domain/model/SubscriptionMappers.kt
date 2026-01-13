@@ -1,5 +1,6 @@
 package com.hocok.subscriptionmanager.domain.model
 
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
 import com.hocok.subscriptionmanager.presentation.screen.create.CreateState
 import com.hocok.subscriptionmanager.presentation.screen.detail.DetailState
 
@@ -22,4 +23,16 @@ fun Subscription.toCreateState() =
         coast = coast.toString(),
         cycle = period,
         reminder = reminder
+    )
+
+fun Subscription.toSubscriptionEntity(iconId: Int) =
+    SubscriptionEntity(
+        id = id,
+        category = category,
+        coast = coast,
+        lastPayment = lastPayment,
+        nextPayment = nextPayment,
+        period = period,
+        reminder = reminder,
+        iconId = iconId,
     )

@@ -10,6 +10,7 @@ import com.hocok.subscriptionmanager.domain.usecase.GetMonthlyAmount
 import com.hocok.subscriptionmanager.domain.usecase.GetSubscriptionById
 import com.hocok.subscriptionmanager.domain.usecase.GetUpcomingSubscription
 import com.hocok.subscriptionmanager.domain.usecase.SaveSubscription
+import com.hocok.subscriptionmanager.domain.usecase.UpdateSubscriptions
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -85,5 +86,11 @@ class DependencyModule {
         return GetSubscriptionById(repository)
     }
 
-
+    @Provides
+    @Singleton
+    fun provideUpdateSubscriptionsUseCase(
+        repository: DbRepository
+    ): UpdateSubscriptions {
+        return UpdateSubscriptions(repository)
+    }
 }

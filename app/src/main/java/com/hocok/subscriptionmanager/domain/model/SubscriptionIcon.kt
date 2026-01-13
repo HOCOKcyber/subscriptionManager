@@ -2,6 +2,9 @@ package com.hocok.subscriptionmanager.domain.model
 
 import android.graphics.Color
 import com.hocok.subscriptionmanager.R
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
+import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
+import kotlin.text.first
 
 
 sealed class SubscriptionIcon(){
@@ -22,3 +25,20 @@ sealed class SubscriptionIcon(){
         )
     }
 }
+
+fun SubscriptionIcon.toSubscriptionIconEntity() =
+    when(this){
+        is SubscriptionIcon.StandardIcon -> {
+            SubscriptionIconEntity(
+                type = SubscriptionIconEntity.Companion.IconType.STANDARD,
+                resId = resId
+            )
+        }
+        is SubscriptionIcon.GenerateIcon -> {
+            SubscriptionIconEntity(
+                type = SubscriptionIconEntity.Companion.IconType.GENERATE,
+                letter = letter.toString(),
+                background = background
+            )
+        }
+    }

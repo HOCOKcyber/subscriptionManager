@@ -16,9 +16,8 @@ data class Subscription(
     val reminder: SubscriptionReminder,
 ){
     val nextPaymentInDay: Int
-        get() = calculateNextPayment()
+        get() = DateMilsManager.calculateDaysBetweenTodayAndNextPayment(nextPayment)
 
-    private fun calculateNextPayment() = ((nextPayment - Calendar.getInstance().timeInMillis) / 1000 / 60 / 60 / 24).toInt() + 1
     companion object{
         val EXAMPLE_DATA = listOf<Subscription>(
             Subscription(id = 0, coast = 100.0, category = "Netflix", icon = SubscriptionIcon.StandardIcon(R.drawable.money),

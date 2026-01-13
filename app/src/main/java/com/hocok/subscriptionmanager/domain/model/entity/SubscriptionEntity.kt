@@ -3,10 +3,8 @@ package com.hocok.subscriptionmanager.domain.model.entity
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
-import com.hocok.subscriptionmanager.domain.model.DateMilsManager
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
-import com.hocok.subscriptionmanager.presentation.screen.create.CreateState
 
 @Entity(
     foreignKeys = [

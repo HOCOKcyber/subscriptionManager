@@ -28,4 +28,8 @@
     <string name="date_next_payment">Дата следующей оплаты</string>
     <string name="edit">Изменить</string>
     <string name="back">Назад</string>
+    <string name="channel_name">daily_checker_noti_channel</string>
+    <string name="channel_description">daily_checker_for_payment</string>
+    <string name="one_subs_today_notification">Сегодня спишется сумма: %d за %s</string>
+    <string name="many_subs_today_notification">Сегодня спишется сумма: %d по %d подпискам</string>
 </resources>

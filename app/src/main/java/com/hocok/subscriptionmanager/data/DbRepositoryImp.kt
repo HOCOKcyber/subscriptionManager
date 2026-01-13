@@ -1,6 +1,5 @@
 package com.hocok.subscriptionmanager.data
 
-import com.hocok.subscriptionmanager.domain.model.Subscription
 import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
 import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
 import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionWithIcon
@@ -21,12 +20,12 @@ class DbRepositoryImp(
 
 //    ВСТАВКА
 
-    override suspend fun insertSubscription(subscription: SubscriptionEntity) {
-        return dao.insertSubscription(subscription)
+    override suspend fun insertSubscriptions(subscriptions: List<SubscriptionEntity>) {
+        return dao.insertSubscriptions(subscriptions)
     }
 
-    override suspend fun insertSubscriptionIcon(icon: SubscriptionIconEntity): Long {
-        return dao.insertSubscriptionIcon(icon)
+    override suspend fun insertSubscriptionIcons(icons: List<SubscriptionIconEntity>): List<Long> {
+        return dao.insertSubscriptionIcons(icons)
     }
 
 //    БИЗНЕС ЛОГИКА

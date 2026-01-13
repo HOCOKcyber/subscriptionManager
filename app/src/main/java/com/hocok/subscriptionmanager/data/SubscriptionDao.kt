@@ -23,10 +23,10 @@ interface SubscriptionDao {
 
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertSubscription(subscription: SubscriptionEntity)
+    suspend fun insertSubscriptions(subscription: List<SubscriptionEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertSubscriptionIcon(icon: SubscriptionIconEntity): Long
+    suspend fun insertSubscriptionIcons(icon: List<SubscriptionIconEntity>): List<Long>
 
     @Transaction
     @Query("""

@@ -9,8 +9,8 @@ interface DbRepository {
     fun getSubscriptions(): Flow<List<SubscriptionWithIcon>>
     fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon>
 
-    suspend fun insertSubscription(subscription: SubscriptionEntity)
-    suspend fun insertSubscriptionIcon(icon: SubscriptionIconEntity): Long
+    suspend fun insertSubscriptions(subscriptions: List<SubscriptionEntity>)
+    suspend fun insertSubscriptionIcons(icons: List<SubscriptionIconEntity>): List<Long>
 
     fun getUpcomingPayments(): Flow<List<SubscriptionWithIcon>>
     fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>

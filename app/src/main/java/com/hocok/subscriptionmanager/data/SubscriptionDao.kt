@@ -5,10 +5,11 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
-import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
-import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
-import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionWithIcon
+import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionEntity
+import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionIconEntity
+import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionWithIcon
 import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
 
 @Dao
 interface SubscriptionDao {
@@ -20,7 +21,6 @@ interface SubscriptionDao {
     @Transaction
     @Query("SELECT * FROM subscriptionentity WHERE id = :id")
     fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon>
-
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSubscriptions(subscription: List<SubscriptionEntity>)
@@ -38,10 +38,9 @@ interface SubscriptionDao {
     fun getUpcomingPayments() : Flow<List<SubscriptionWithIcon>>
 
     @Query("""
-        SELECT COALESCE(SUM(coast), 0) 
+        SELECT COALESCE(SUM(cost), 0) 
             FROM SubscriptionEntity
-            WHERE nextPayment >= :startMonthMils 
-              AND nextPayment <= :endMonthMils
+            WHERE nextPayment BETWEEN :startMonth AND :endMonth
     """)
-    fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>
+    fun getMonthlyAmounts(startMonth: Long, endMonth: Long): Flow<Double>
 }

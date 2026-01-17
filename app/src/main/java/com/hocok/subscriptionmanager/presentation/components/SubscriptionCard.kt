@@ -49,7 +49,7 @@ fun SubscriptionCard(
             Spacer(Modifier.weight(1f))
             Column {
                 Text(
-                    text = stringResource(R.string.currency, subscription.coast)
+                    text = stringResource(R.string.currency, subscription.cost)
                 )
                 Text(
                     text = stringResource(R.string.period_string, stringResource(subscription.period.displayResId))

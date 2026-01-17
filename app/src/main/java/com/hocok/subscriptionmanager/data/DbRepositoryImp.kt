@@ -1,10 +1,11 @@
 package com.hocok.subscriptionmanager.data
 
-import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
-import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
-import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionWithIcon
+import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionEntity
+import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionIconEntity
+import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionWithIcon
 import com.hocok.subscriptionmanager.domain.repository.DbRepository
 import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
 
 class DbRepositoryImp(
     private val dao: SubscriptionDao

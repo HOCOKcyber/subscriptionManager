@@ -1,4 +1,4 @@
-package com.hocok.subscriptionmanager.domain.model.entity
+package com.hocok.subscriptionmanager.domain.model.entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

@@ -11,7 +11,7 @@ import androidx.work.WorkerParameters
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.Subscription
 import com.hocok.subscriptionmanager.domain.usecase.GetAllSubscription
-import com.hocok.subscriptionmanager.domain.usecase.UpdateSubscriptions
+import com.hocok.subscriptionmanager.domain.usecase.SaveSubscriptions
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
@@ -22,7 +22,7 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
     @Assisted val appContext: Context,
     @Assisted val workerParams: WorkerParameters,
     private val getAllSubscription: GetAllSubscription,
-    private val updateSubscriptions: UpdateSubscriptions
+    private val saveSubscription: SaveSubscriptions
 ): CoroutineWorker(appContext, workerParams) {
 
     override suspend fun doWork(): Result {
@@ -35,10 +35,10 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
         subscriptions.forEach { sub ->
             when{
                 sub.nextPaymentInDay == 0 -> todaySubs.add(sub)
-                sub.nextPaymentInDay < 0 -> updateSubs.add(sub)
+                sub.nextPaymentInDay < 0 -> updateSubs.add(sub.updateDate())
             }
         }
-        updateSubscriptions(updateSubs)
+        saveSubscription(updateSubs)
         createNotification(todaySubs)
 
         return Result.success()
@@ -64,13 +64,13 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
             val message = if (todaySubs.size == 1){
                appContext.getString(
                    R.string.one_subs_today_notification,
-                   todaySubs[0].coast.toInt(),
+                   todaySubs[0].cost.toInt(),
                    todaySubs[0].category
                )
             }else{
                 appContext.getString(
                     R.string.many_subs_today_notification,
-                    todaySubs.sumOf { it.coast }.toInt(),
+                    todaySubs.sumOf { it.cost }.toInt(),
                     todaySubs.size
                 )
             }

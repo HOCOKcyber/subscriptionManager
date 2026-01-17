@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hocok.subscriptionmanager.R
+import com.hocok.subscriptionmanager.domain.model.Subscription
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionCard
 import com.hocok.subscriptionmanager.presentation.components.UpcomingSubscriptionCard
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
@@ -42,6 +43,19 @@ fun HomePage(
     val viewmodel = hiltViewModel<HomeViewModel>()
     val state by viewmodel.state.collectAsState()
 
+    HomePageWrapper(
+        state = state,
+        toDetail = toDetail,
+        toCreateSubscription = toCreateSubscription
+    )
+}
+
+@Composable
+private fun HomePageWrapper(
+    state: HomeState,
+    toDetail: (id: Int) -> Unit,
+    toCreateSubscription: () -> Unit,
+){
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         floatingActionButton = {
@@ -56,7 +70,7 @@ fun HomePage(
             is HomeState.HomeContent -> {
                 HomeContent(
                     innerPadding = innerPadding,
-                    state = (state as HomeState.HomeContent),
+                    state = state,
                     toDetail = toDetail
                 )
             }
@@ -166,9 +180,14 @@ private fun SubscriptionFloatingButton(
 @Composable
 private fun HomePagePreview(){
     SubscriptionManagerTheme {
-        HomePage(
+        HomePageWrapper(
             toCreateSubscription = {},
-            toDetail = {}
+            toDetail = {},
+            state = HomeState.HomeContent(
+                allSubscription = Subscription.EXAMPLE_DATA,
+                upcomingPayments = Subscription.EXAMPLE_DATA.subList(0,1),
+                monthlyAmount = 1400.0
+            )
         )
     }
 }

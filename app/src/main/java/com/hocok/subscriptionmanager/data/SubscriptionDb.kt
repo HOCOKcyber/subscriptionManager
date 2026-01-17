@@ -4,8 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionEntity
-import com.hocok.subscriptionmanager.domain.model.entity.SubscriptionIconEntity
+import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionEntity
+import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionIconEntity
 
 @Database(
     entities = [SubscriptionEntity::class, SubscriptionIconEntity::class],

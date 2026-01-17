@@ -21,11 +21,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hocok.subscriptionmanager.R
+import com.hocok.subscriptionmanager.domain.model.DateHelper
 import com.hocok.subscriptionmanager.domain.model.SubscriptionIcon
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
+import com.hocok.subscriptionmanager.presentation.components.PropertyItem
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionIconView
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
+import java.time.LocalDate
 
 @Composable
 fun DetailSubscription(
@@ -40,6 +43,19 @@ fun DetailSubscription(
         viewModel.event(DetailEvent.LoadSubscriptionById(id))
     }
 
+    DetailSubscriptionContent(
+        state = state,
+        onBack = onBack,
+        toEdit = toEdit
+    )
+}
+
+@Composable
+private fun DetailSubscriptionContent(
+    state: DetailState,
+    toEdit: () -> Unit,
+    onBack: () -> Unit,
+){
     Scaffold {innerPadding ->
         Column(
             modifier = Modifier.padding(innerPadding)
@@ -53,7 +69,7 @@ fun DetailSubscription(
             }
             SubscriptionPreview(
                 category = state.category,
-                coast = state.coast,
+                coast = state.cost,
                 icon = state.icon,
                 modifier = Modifier.padding(bottom = 16.dp)
             )
@@ -109,41 +125,28 @@ private fun SubscriptionDetail(
     cycle: SubscriptionPeriod,
     reminder: SubscriptionReminder,
 ){
-    DetailItem(
+    PropertyItem(
         title = stringResource(R.string.date_last_payment),
-        value = lastPayment
-    )
-    DetailItem(
-        title = stringResource(R.string.date_next_payment),
-        value = nextPayment
-    )
-    DetailItem(
-        title = stringResource(R.string.cycle),
-        value = stringResource(cycle.displayResId)
-    )
-    DetailItem(
-        title = stringResource(R.string.remind),
-        value = stringResource(reminder.displayResId)
-    )
-}
+    ){
+        Text(text = lastPayment)
+    }
 
-@Composable
-private fun DetailItem(
-    title: String,
-    value: String,
-    modifier: Modifier = Modifier,
-){
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = title
-        )
-        Text(
-            text = value
-        )
+    PropertyItem(
+        title = stringResource(R.string.date_next_payment)
+    ){
+        Text(text = nextPayment)
+    }
+
+    PropertyItem(
+        title = stringResource(R.string.period),
+    ){
+        Text(stringResource(cycle.displayResId))
+    }
+
+    PropertyItem(
+        title = stringResource(R.string.remind),
+    ){
+        Text(text = stringResource(reminder.displayResId))
     }
 }
 
@@ -151,10 +154,17 @@ private fun DetailItem(
 @Composable
 private fun DetailSubscriptionPreview(){
     SubscriptionManagerTheme {
-        DetailSubscription(
+        val nowDate = DateHelper.convertDateToString(LocalDate.now())
+        val nextDate = DateHelper.convertDateToString(
+            DateHelper.calculateNextPaymentDate(LocalDate.now(), SubscriptionPeriod.MONTH))
+        DetailSubscriptionContent(
             toEdit = {},
             onBack = {},
-            id = 0,
+            state = DetailState(
+                category = "Category",
+                lastPayment = nowDate,
+                nextPayment = nextDate
+            )
         )
     }
 }

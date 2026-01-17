@@ -16,7 +16,7 @@
     <string name="three_day_before">три дня</string>
     <string name="week_before">неделю</string>
     <string name="enter_category">Введите категорию</string>
-    <string name="cycle">Частота</string>
+    <string name="period">Период</string>
     <string name="remind">Напомпить за</string>
     <string name="enter_coast">Введите стоимость</string>
     <string name="create_subscription">Создание новой подписки</string>

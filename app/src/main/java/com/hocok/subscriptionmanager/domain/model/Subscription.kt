@@ -3,29 +3,20 @@ package com.hocok.subscriptionmanager.domain.model
 import android.graphics.Color
 import androidx.annotation.StringRes
 import com.hocok.subscriptionmanager.R
-import java.util.Calendar
+import java.time.LocalDate
 
 data class Subscription(
     val id: Int = 0,
-    val coast: Double,
+    val cost: Double,
     val icon: SubscriptionIcon,
     val category: String,
     val period: SubscriptionPeriod,
-    val lastPayment: Long,
-    val nextPayment: Long,
+    val lastPaymentDate: LocalDate,
+    val nextPaymentDate: LocalDate,
     val reminder: SubscriptionReminder,
 ){
     val nextPaymentInDay: Int
-        get() = DateMilsManager.calculateDaysBetweenTodayAndNextPayment(nextPayment)
-
-    companion object{
-        val EXAMPLE_DATA = listOf<Subscription>(
-            Subscription(id = 0, coast = 100.0, category = "Netflix", icon = SubscriptionIcon.StandardIcon(_id = 0,R.drawable.money),
-                period = SubscriptionPeriod.MONTH, lastPayment = 0, reminder = SubscriptionReminder.DAY_BEFORE, nextPayment = 0),
-            Subscription(id = 1, coast = 20.0, category = "Spotify", icon = SubscriptionIcon.GenerateIcon(_id = 0,'T', Color.YELLOW),
-                period = SubscriptionPeriod.YEAR, lastPayment = 0, reminder = SubscriptionReminder.THREE_DAY_BEFORE, nextPayment = 0),
-        )
-    }
+        get() = DateHelper.calculateDaysBetweenTodayAndNextPayment(nextPaymentDate)
 
     fun getTextIdNextPayment(): Int{
         return when(nextPaymentInDay){
@@ -33,6 +24,21 @@ data class Subscription(
             1 -> R.string.payment_tomorrow
             else -> R.string.payment_other
         }
+    }
+
+    fun updateDate() =
+        copy(
+            lastPaymentDate = nextPaymentDate,
+            nextPaymentDate = DateHelper.calculateNextPaymentDate(nextPaymentDate, period)
+        )
+
+    companion object{
+        val EXAMPLE_DATA = listOf<Subscription>(
+            Subscription(id = 0, cost = 100.0, category = "Netflix", icon = SubscriptionIcon.StandardIcon(_id = 0,R.drawable.money),
+                period = SubscriptionPeriod.MONTH, lastPaymentDate = LocalDate.now(), reminder = SubscriptionReminder.DAY_BEFORE, nextPaymentDate = LocalDate.now().plusMonths(1)),
+            Subscription(id = 1, cost = 20.0, category = "Spotify", icon = SubscriptionIcon.GenerateIcon(_id = 0,'T', Color.YELLOW),
+                period = SubscriptionPeriod.YEAR, lastPaymentDate = LocalDate.now(), reminder = SubscriptionReminder.THREE_DAY_BEFORE, nextPaymentDate = LocalDate.now().minusMonths(1)),
+        )
     }
 }
 

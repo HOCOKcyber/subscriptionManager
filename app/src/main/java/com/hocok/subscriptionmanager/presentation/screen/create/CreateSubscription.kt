@@ -34,10 +34,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hocok.subscriptionmanager.R
-import com.hocok.subscriptionmanager.domain.model.DateMilsManager
+import com.hocok.subscriptionmanager.domain.model.DateHelper
 import com.hocok.subscriptionmanager.domain.model.Displayable
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
+import com.hocok.subscriptionmanager.presentation.components.PropertyItem
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 
 
@@ -55,6 +56,32 @@ fun CreateSubscription(
         }
     }
 
+    CreateSubscriptionContent(
+        state = state,
+        onChangeCategory = {viewModel.event(CreateEvent.ChangeCategory(it))},
+        onCostChange = {viewModel.event(CreateEvent.ChangeCoast(it))},
+        onDateConfirm = {viewModel.event(CreateEvent.ChangeDate(it))},
+        onChangePeriod = {viewModel.event(CreateEvent.ChangePeriod(it))},
+        onChangeReminder = {viewModel.event(CreateEvent.ChangeReminder(it))},
+        onBack = onBack,
+        onSave = {
+            viewModel.event(CreateEvent.OnSave)
+            onBack()
+        }
+    )
+}
+
+@Composable
+private fun CreateSubscriptionContent(
+    state: CreateState,
+    onChangeCategory: (String) -> Unit,
+    onCostChange: (String) -> Unit,
+    onDateConfirm: (Long?) -> Unit,
+    onChangePeriod: (SubscriptionPeriod) -> Unit,
+    onChangeReminder: (SubscriptionReminder) -> Unit,
+    onBack: () -> Unit,
+    onSave: () -> Unit,
+){
     Scaffold {innerPadding ->
         Column(
             modifier = Modifier.padding(innerPadding)
@@ -77,55 +104,55 @@ fun CreateSubscription(
 
             TextField(
                 value = state.category,
-                onValueChange = {viewModel.event(CreateEvent.ChangeCategory(it))},
+                onValueChange = onChangeCategory,
                 placeholder = {
                     Text(text = stringResource(R.string.enter_category))
                 },
                 modifier = paddingModifier
             )
             TextField(
-                value = state.coast,
-                onValueChange = {viewModel.event(CreateEvent.ChangeCoast(it))},
+                value = state.cost,
+                onValueChange = onCostChange,
                 placeholder = {
                     Text(text = stringResource(R.string.enter_coast))
                 },
                 modifier = paddingModifier
             )
-            ValuePiker(
+            PropertyItem(
                 title = stringResource(R.string.date),
                 modifier = paddingModifier
             ) {
+                val selectedDate = state.pikedDate?.let { DateHelper.convertDateToString(it) }
+                    ?: stringResource(R.string.choose_date)
+
                 DatePickerModal(
-                    selectedDate = state.date?.let{ DateMilsManager.convertMillisToDate(it)} ?: "",
-                    onConfirm = {viewModel.event(CreateEvent.ChangeDate(it))}
+                    selectedDate = selectedDate,
+                    onConfirm = onDateConfirm
                 )
             }
-            ValuePiker(
-                title = stringResource(R.string.cycle),
+            PropertyItem(
+                title = stringResource(R.string.period),
                 modifier = paddingModifier
             ) {
                 DropdownPicker(
                     options = SubscriptionPeriod.entries,
-                    selectedOption = state.cycle,
-                    onSelect = {viewModel.event(CreateEvent.ChangeCycle(it))}
+                    selectedOption = state.period,
+                    onSelect = onChangePeriod
                 )
             }
-            ValuePiker(
+            PropertyItem(
                 title = stringResource(R.string.remind),
                 modifier = paddingModifier
             ) {
                 DropdownPicker(
                     options = SubscriptionReminder.entries,
                     selectedOption = state.reminder,
-                    onSelect = {viewModel.event(CreateEvent.ChangeReminder(it))}
+                    onSelect = onChangeReminder
                 )
             }
             Spacer(Modifier.weight(1f))
             Button(
-                onClick = {
-                    viewModel.event(CreateEvent.OnSave)
-                    onBack()
-                },
+                onClick = onSave,
                 modifier = paddingModifier
             ) {
                 Text(
@@ -133,24 +160,6 @@ fun CreateSubscription(
                 )
             }
         }
-    }
-}
-
-
-@Composable
-private fun ValuePiker(
-    title: String,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-){
-    Row(
-        modifier = modifier
-    ) {
-        Text(
-            text = title
-        )
-        Spacer(Modifier.weight(1f))
-        content()
     }
 }
 
@@ -167,7 +176,7 @@ private fun DatePickerModal(
         onClick = { showModal = !showModal }
     ) {
         Text(
-            text = selectedDate.ifEmpty { stringResource(R.string.choose_date) }
+            text = selectedDate
         )
     }
 
@@ -231,11 +240,17 @@ private fun <T: Displayable> DropdownPicker(
 
 @Preview
 @Composable
-fun CreateSubscriptionPreview(){
+private fun CreateSubscriptionPreview(){
     SubscriptionManagerTheme {
-        CreateSubscription(
+        CreateSubscriptionContent(
+            state = CreateState(),
             onBack = {},
-            id = null,
-            )
+            onChangeCategory = {},
+            onSave = {},
+            onCostChange = {},
+            onDateConfirm = {},
+            onChangePeriod = {},
+            onChangeReminder = {}
+        )
     }
 }

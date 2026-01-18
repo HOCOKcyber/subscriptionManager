@@ -4,7 +4,6 @@ import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionEntity
 import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionIconEntity
 import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionWithIcon
 import kotlinx.coroutines.flow.Flow
-import java.time.LocalDate
 
 interface DbRepository {
     fun getSubscriptions(): Flow<List<SubscriptionWithIcon>>

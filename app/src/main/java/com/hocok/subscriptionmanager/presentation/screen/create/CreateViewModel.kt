@@ -1,11 +1,14 @@
 package com.hocok.subscriptionmanager.presentation.screen.create
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hocok.subscriptionmanager.domain.model.DateHelper
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
 import com.hocok.subscriptionmanager.domain.model.mappers.CreateStateMapper
+import com.hocok.subscriptionmanager.domain.usecase.CreateStateDataValidation
+import com.hocok.subscriptionmanager.domain.usecase.CreateStateDataValidationResult
 import com.hocok.subscriptionmanager.domain.usecase.GetSubscriptionById
 import com.hocok.subscriptionmanager.domain.usecase.SaveSubscriptions
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,6 +22,7 @@ import javax.inject.Inject
 class CreateViewModel @Inject constructor(
     private val saveSubscription: SaveSubscriptions,
     private val getSubscriptionById: GetSubscriptionById,
+    private val dataValidation: CreateStateDataValidation = CreateStateDataValidation(),
 ): ViewModel() {
     private val mapper = CreateStateMapper
 
@@ -28,13 +32,16 @@ class CreateViewModel @Inject constructor(
     fun event(event: CreateEvent){
         when(event){
             is CreateEvent.ChangeCategory -> {
-                _state.value = _state.value.copy(category = event.newCategory)
+                _state.value = _state.value.copy(category = event.newCategory, categoryErrorResId = null)
             }
             is CreateEvent.ChangeCoast -> {
-                _state.value = _state.value.copy(cost = event.newCost)
+                _state.value = _state.value.copy(cost = event.newCost, costErrorResId = null)
             }
             is CreateEvent.ChangeDate -> {
-                _state.value = _state.value.copy(pikedDate = DateHelper.convertMillsToDate(event.newPikedDateInMills!!))
+                _state.value = _state.value.copy(
+                    pikedDate = DateHelper.convertMillsToDate(event.newPikedDateInMills!!),
+                    pikedDateErrorResId = null
+                )
             }
             is CreateEvent.ChangePeriod -> {
                 _state.value = _state.value.copy(period = event.newPeriod)
@@ -43,13 +50,29 @@ class CreateViewModel @Inject constructor(
                 _state.value = _state.value.copy(reminder = event.newReminder)
             }
             is CreateEvent.OnSave -> {
-                viewModelScope.launch {
-                    saveSubscription(listOf(mapper.mapToSubscription(_state.value)))
+                val validationResult = dataValidation(_state.value)
+
+                when(validationResult){
+                    is CreateStateDataValidationResult.Success -> {
+                        viewModelScope.launch {
+                            saveSubscription(listOf(mapper.mapToSubscription(_state.value)))
+                            _state.value = _state.value.copy(shouldBack = true)
+                        }
+                    }
+                    is CreateStateDataValidationResult.Error -> {
+                        _state.value = _state.value.copy(
+                            categoryErrorResId = validationResult.categoryErrorResId,
+                            costErrorResId = validationResult.costErrorResId,
+                            pikedDateErrorResId = validationResult.dateErrorResId
+                        )
+                    }
                 }
+
             }
 
 //            Если это edit, а не create
             is CreateEvent.LoadSubscriptionById -> {
+
                 viewModelScope.launch {
                     getSubscriptionById(event.id).collect {
                         _state.value = mapper.mapFromSubscription(it)
@@ -64,8 +87,12 @@ data class CreateState(
     val id: Int? = null,
     val iconId: Int? = null,
     val category: String = "",
+    val categoryErrorResId: Int? = null,
     val pikedDate: LocalDate? = null,
+    val pikedDateErrorResId: Int? = null,
     val cost: String = "",
+    val costErrorResId: Int? = null,
+    val shouldBack: Boolean = false,
     val period: SubscriptionPeriod = SubscriptionPeriod.MONTH,
     val reminder: SubscriptionReminder = SubscriptionReminder.DAY_BEFORE,
 )

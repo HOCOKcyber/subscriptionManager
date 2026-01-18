@@ -2,9 +2,9 @@ package com.hocok.subscriptionmanager.presentation.screen.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +14,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,12 +29,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.Subscription
@@ -92,7 +100,9 @@ private fun EmptyHome(){
         Text(
             text = stringResource(R.string.add_first_subscription),
             modifier = Modifier.padding(top = 16.dp),
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.primary,
         )
     }
 }
@@ -103,65 +113,92 @@ private fun HomeContent(
     toDetail: (id: Int) -> Unit,
     innerPadding: PaddingValues = PaddingValues(0.dp),
 ){
-    Column(
+    LazyColumn(
         modifier = Modifier
             .padding(innerPadding)
             .padding(horizontal = 24.dp)
     ) {
-        MonthlyAmountCard(
-            amount = state.monthlyAmount
-        )
-        Text(
-            text = stringResource(R.string.upcoming_payments),
-            modifier = Modifier.padding(bottom = 18.dp)
-        )
-        LazyRow(
-            modifier = Modifier.padding(bottom = 24.dp)
-        ){
-            items(state.upcomingPayments){
-                UpcomingSubscriptionCard(
-                    it,
-                    modifier = Modifier.padding(end = 16.dp).clickable{
-                        toDetail(it.id)
-                    },
-                )
+        item{
+            MonthlyAmountCard(
+                amount = state.monthlyAmount
+            )
+            Text(
+                text = stringResource(R.string.upcoming_payments),
+                modifier = Modifier.padding(bottom = 18.dp),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+            LazyRow(
+                modifier = Modifier.padding(bottom = 24.dp)
+            ){
+                items(state.upcomingPayments){
+                    UpcomingSubscriptionCard(
+                        it,
+                        modifier = Modifier.padding(end = 16.dp).clickable{
+                            toDetail(it.id)
+                        },
+                    )
+                }
             }
+            Text(
+                text = stringResource(R.string.my_subscriptions),
+                modifier = Modifier.padding(bottom = 16.dp),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
-        Text(
-            text = stringResource(R.string.my_subscriptions),
-            modifier = Modifier.padding(bottom = 16.dp)
-        )
-        LazyColumn(
-            modifier = Modifier
-                .padding(innerPadding)
-        ) {
-            items(state.allSubscription){
-                SubscriptionCard(
-                    it,
-                    modifier = Modifier.padding(bottom = 16.dp).clickable{
-                        toDetail(it.id)
-                    }
-                )
-            }
+
+        items(state.allSubscription, key = {it.id}){
+            SubscriptionCard(
+                it,
+                modifier = Modifier.padding(bottom = 16.dp).clickable{
+                    toDetail(it.id)
+                }
+            )
         }
+
     }
 }
 
 @Composable
-fun MonthlyAmountCard(
+private fun MonthlyAmountCard(
     amount: Double,
     modifier: Modifier = Modifier
 ){
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.fillMaxWidth()
+    Card(
+        modifier = modifier.fillMaxWidth().padding(bottom = 24.dp),
+        colors = CardDefaults.cardColors(
+            contentColor = MaterialTheme.colorScheme.onSecondary,
+            containerColor = MaterialTheme.colorScheme.secondary,
+        ),
     ) {
-        Text(
-            text = amount.toString(),
-        )
-        Text(
-            text = stringResource(R.string.monthly_amount)
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(vertical = 24.dp).fillMaxWidth()
+        ) {
+            Image(
+                painter = painterResource(R.drawable.money),
+                contentDescription = null,
+                modifier = Modifier.padding(bottom = 16.dp)
+                    .size(40.dp)
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.tertiary,
+                        shape = CircleShape
+                    )
+            )
+            Text(
+                text = amount.toString(),
+                style = MaterialTheme.typography.headlineMedium,
+                fontSize = 24.sp,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+            Text(
+                text = stringResource(R.string.monthly_amount),
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
     }
 }
 
@@ -169,25 +206,36 @@ fun MonthlyAmountCard(
 private fun SubscriptionFloatingButton(
     toCreateSubscription: () -> Unit,
 ){
-    Box(
+    IconButton(
+        onClick = toCreateSubscription,
         modifier = Modifier.size(50.dp)
-            .background(Color.Green)
-            .clickable{toCreateSubscription()}
-    )
+            .background(
+                color = MaterialTheme.colorScheme.primaryContainer,
+                shape = CircleShape
+            )
+    ){
+        Icon(
+            imageVector = Icons.Default.Add,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary
+        )
+    }
 }
 
 @Preview
 @Composable
 private fun HomePagePreview(){
     SubscriptionManagerTheme {
+        val homeWithContent = HomeState.HomeContent(
+            allSubscription = Subscription.EXAMPLE_DATA,
+            upcomingPayments = Subscription.EXAMPLE_DATA.subList(0,1),
+            monthlyAmount = 1400.0
+        )
+        val homeWithoutContent = HomeState.EmptyDB
         HomePageWrapper(
             toCreateSubscription = {},
             toDetail = {},
-            state = HomeState.HomeContent(
-                allSubscription = Subscription.EXAMPLE_DATA,
-                upcomingPayments = Subscription.EXAMPLE_DATA.subList(0,1),
-                monthlyAmount = 1400.0
-            )
+            state = homeWithoutContent
         )
     }
 }

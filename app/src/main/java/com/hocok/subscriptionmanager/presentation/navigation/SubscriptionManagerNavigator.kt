@@ -2,6 +2,8 @@ package com.hocok.subscriptionmanager.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -17,7 +19,7 @@ fun SubscriptionManagerNavigator(){
     NavDisplay(
         backStack = backstack,
         onBack = {
-            backstack.removeLastOrNull()
+            backstack.saveOnBack()
         },
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
@@ -32,7 +34,7 @@ fun SubscriptionManagerNavigator(){
             }
             entry<Route.Edit> {
                 CreateSubscription(
-                    onBack = { backstack.removeLastOrNull() },
+                    onBack = { backstack.saveOnBack() },
                     id = it.id
                 ) 
             }
@@ -40,10 +42,15 @@ fun SubscriptionManagerNavigator(){
             entry<Route.Detail>{
                 DetailSubscription(
                     toEdit = { backstack.add(Route.Edit(it.id)) },
-                    onBack = { backstack.removeLastOrNull() },
+                    onBack = { backstack.saveOnBack() },
                     id = it.id
                 )
             }
         }
     )
+}
+
+private fun NavBackStack<NavKey>.saveOnBack(): NavKey?{
+    return  if (size > 1) removeLastOrNull()
+    else null
 }

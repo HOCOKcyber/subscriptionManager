@@ -35,9 +35,11 @@ object CreateStateMapper {
                     )
 
             val nextPaymentDate = DateHelper.calculateNextPaymentDate(pikedDate!!, period)
+            val normCost = cost.replace(',', '.').toDouble()
+
             Subscription(
                 id = id ?: 0,
-                cost = cost.toDouble(),
+                cost = normCost,
                 icon = icon,
                 category = category,
                 lastPaymentDate = pikedDate,

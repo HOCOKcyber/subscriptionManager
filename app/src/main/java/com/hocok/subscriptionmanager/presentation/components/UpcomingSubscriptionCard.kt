@@ -5,11 +5,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.hocok.subscriptionmanager.R
@@ -22,7 +25,11 @@ fun UpcomingSubscriptionCard(
     modifier: Modifier = Modifier
 ){
     Card(
-        modifier = modifier
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary,
+        )
     ) {
         Column(
             modifier = Modifier.padding(16.dp)
@@ -33,26 +40,32 @@ fun UpcomingSubscriptionCard(
             ) {
                 SubscriptionIconView(
                     icon = subscription.icon,
-                    modifier = Modifier.size(70.dp)
-                        .padding(end = 12.dp)
+                    modifier = Modifier.padding(end = 12.dp)
+                        .size(55.dp)
                 )
                 Column {
                     Text(
-                        text = stringResource(R.string.currency, subscription.cost)
+                        text = stringResource(R.string.currency, subscription.cost),
+                        style = MaterialTheme.typography.titleMedium,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = stringResource(R.string.period_string, stringResource(subscription.period.displayResId))
+                        text = stringResource(R.string.period_string, stringResource(subscription.period.displayResId)),
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
             }
             Text(
-                text = subscription.category
+                text = subscription.category,
+                style = MaterialTheme.typography.titleMedium,
+                overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = stringResource(
                     subscription.getTextIdNextPayment(),
                     subscription.nextPaymentInDay
-                )
+                ),
+                style = MaterialTheme.typography.bodyMedium,
             )
         }
     }

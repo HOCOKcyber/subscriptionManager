@@ -12,9 +12,9 @@
     <string name="payment_other">Через: %d дн.</string>
     <string name="date">Дата</string>
     <string name="choose_date">Выбрать дату</string>
-    <string name="day_before">день</string>
-    <string name="three_day_before">три дня</string>
-    <string name="week_before">неделю</string>
+    <string name="day_before">День</string>
+    <string name="three_day_before">Три дня</string>
+    <string name="week_before">Неделю</string>
     <string name="enter_category">Введите категорию</string>
     <string name="period">Период</string>
     <string name="remind">Напомпить за</string>
@@ -32,4 +32,8 @@
     <string name="channel_description">daily_checker_for_payment</string>
     <string name="one_subs_today_notification">Сегодня спишется сумма: %d за %s</string>
     <string name="many_subs_today_notification">Сегодня спишется сумма: %d по %d подпискам</string>
+    <string name="unwrap_list">Развернуть список</string>
+    <string name="need_fill_category">Необходимо заполнить категорию</string>
+    <string name="cost_error_format">Неверный ввод стоимости</string>
+    <string name="need_choose_date">Необходимо выбрать дату</string>
 </resources>

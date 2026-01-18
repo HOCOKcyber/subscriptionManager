@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,12 +19,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.DateHelper
 import com.hocok.subscriptionmanager.domain.model.SubscriptionIcon
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder
+import com.hocok.subscriptionmanager.presentation.components.ActiveButton
+import com.hocok.subscriptionmanager.presentation.components.BackButton
 import com.hocok.subscriptionmanager.presentation.components.PropertyItem
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionIconView
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
@@ -60,13 +63,10 @@ private fun DetailSubscriptionContent(
         Column(
             modifier = Modifier.padding(innerPadding)
         ) {
-            Button(
-                onClick = onBack
-            ) {
-                Text(
-                    text = stringResource(R.string.back)
-                )
-            }
+            BackButton(
+                onBack = onBack,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
             SubscriptionPreview(
                 category = state.category,
                 coast = state.cost,
@@ -80,13 +80,10 @@ private fun DetailSubscriptionContent(
                 reminder = state.reminder
             )
             Spacer(Modifier.weight(1f))
-            Button(
-                onClick = toEdit
-            ) {
-                Text(
-                    text = stringResource(R.string.edit)
-                )
-            }
+            ActiveButton(
+                onClick = toEdit,
+                title = stringResource(R.string.edit)
+            )
         }
     }
 }
@@ -106,14 +103,21 @@ private fun SubscriptionPreview(
         Column {
             SubscriptionIconView(
                 icon = icon,
-                modifier = Modifier.size(100.dp)
+                modifier = Modifier.padding(bottom = 16.dp)
+                    .size(70.dp)
             )
             Text(
-                text = category
+                text = category,
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary,
+                fontSize = 25.sp,
             )
         }
         Text(
-            text = stringResource(R.string.currency, coast)
+            text = stringResource(R.string.currency, coast),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            fontSize = 25.sp
         )
     }
 }
@@ -125,28 +129,45 @@ private fun SubscriptionDetail(
     cycle: SubscriptionPeriod,
     reminder: SubscriptionReminder,
 ){
-    PropertyItem(
+    val bottomPaddingModifier = Modifier.padding(bottom = 16.dp)
+
+    DetailProperty(
         title = stringResource(R.string.date_last_payment),
-    ){
-        Text(text = lastPayment)
-    }
-
-    PropertyItem(
-        title = stringResource(R.string.date_next_payment)
-    ){
-        Text(text = nextPayment)
-    }
-
-    PropertyItem(
+        text = lastPayment,
+        modifier = bottomPaddingModifier
+    )
+    DetailProperty(
+        title = stringResource(R.string.date_next_payment),
+        text = nextPayment,
+        modifier = bottomPaddingModifier
+    )
+    DetailProperty(
         title = stringResource(R.string.period),
-    ){
-        Text(stringResource(cycle.displayResId))
-    }
-
-    PropertyItem(
+        text = stringResource(cycle.displayResId),
+        modifier = bottomPaddingModifier
+    )
+    DetailProperty(
         title = stringResource(R.string.remind),
+        text = stringResource(reminder.displayResId),
+        modifier = bottomPaddingModifier
+    )
+}
+
+@Composable
+private fun DetailProperty(
+    title: String,
+    text: String,
+    modifier: Modifier = Modifier,
+){
+    PropertyItem(
+        title = title,
+        modifier = modifier
     ){
-        Text(text = stringResource(reminder.displayResId))
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
     }
 }
 

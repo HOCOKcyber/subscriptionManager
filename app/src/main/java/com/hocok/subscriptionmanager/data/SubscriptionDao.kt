@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.Flow
 interface SubscriptionDao {
 
     @Transaction
-    @Query("SELECT * FROM subscriptionentity")
+    @Query("SELECT * FROM subscriptionentity ORDER BY nextPayment")
     fun getAllSubscription(): Flow<List<SubscriptionWithIcon>>
 
     @Transaction

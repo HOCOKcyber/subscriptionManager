@@ -59,21 +59,22 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
 
 //        Создание уведомления
         val myNotification = NotificationCompat.Builder(appContext, CHANNEL_ID).apply {
-            setSmallIcon(R.drawable.money)
-            setContentTitle("SubscriptionManager")
-            val message = if (todaySubs.size == 1){
-               appContext.getString(
+            setSmallIcon(R.drawable.ic_launcher_foreground)
+            setContentTitle(appContext.getString(R.string.app_name))
+            val message =
+                if (todaySubs.size == 1)
+                    appContext.getString(
                    R.string.one_subs_today_notification,
                    todaySubs[0].cost.toInt(),
                    todaySubs[0].category
                )
-            }else{
-                appContext.getString(
+                else
+                    appContext.getString(
                     R.string.many_subs_today_notification,
                     todaySubs.sumOf { it.cost }.toInt(),
                     todaySubs.size
                 )
-            }
+
             setContentText(message)
         }.build()
 
@@ -81,6 +82,6 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
     }
 
     companion object{
-        const val CHANNEL_ID = "daily_checker_payment_myapp"
+        const val CHANNEL_ID = "daily_checker_payment_id"
     }
 }

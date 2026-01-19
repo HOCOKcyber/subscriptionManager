@@ -11,6 +11,7 @@ import com.hocok.subscriptionmanager.presentation.navigation.SubscriptionManager
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 import com.hocok.subscriptionmanager.service.DailyPaymentCheckWorker
 import dagger.hilt.android.AndroidEntryPoint
+import java.time.Duration
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.util.concurrent.TimeUnit
@@ -27,28 +28,28 @@ class MainActivity : ComponentActivity() {
         }
 
 //       Обновнение в 6-7 утра
-        val nowDateAtSeven = LocalDateTime.now()
+        val now = LocalDateTime.now()
+        var timeAtSeven = LocalDateTime.now()
             .withHour(7)
             .withMinute(0)
 
-        if (LocalDateTime.now() < nowDateAtSeven){
-            nowDateAtSeven.plusDays(1)
-        }
-        val millis = nowDateAtSeven.atZone(ZoneId.systemDefault())
-            .toInstant()
-            .toEpochMilli()
+        timeAtSeven =
+            if (now > timeAtSeven) timeAtSeven.plusDays(1)
+            else timeAtSeven
+
+        val delay = Duration.between(now, timeAtSeven).toMillis()
 
         val dailyPaymentCheckWorkerRequest =
             PeriodicWorkRequestBuilder<DailyPaymentCheckWorker>(
                 24, TimeUnit.HOURS,
                 23, TimeUnit.HOURS
             )
-            .setInitialDelay(millis, TimeUnit.MILLISECONDS)
+            .setInitialDelay(delay, TimeUnit.MILLISECONDS)
             .build()
 
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
             "daily_checker",
-            ExistingPeriodicWorkPolicy.KEEP,
+            ExistingPeriodicWorkPolicy.UPDATE,
             dailyPaymentCheckWorkerRequest
         )
     }

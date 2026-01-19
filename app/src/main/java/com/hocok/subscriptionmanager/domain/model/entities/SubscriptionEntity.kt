@@ -1,7 +1,6 @@
 package com.hocok.subscriptionmanager.domain.model.entities
 
 import androidx.room.Entity
-import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 import com.hocok.subscriptionmanager.domain.model.SubscriptionPeriod
 import com.hocok.subscriptionmanager.domain.model.SubscriptionReminder

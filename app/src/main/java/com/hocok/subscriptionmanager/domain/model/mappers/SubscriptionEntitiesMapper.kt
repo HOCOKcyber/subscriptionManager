@@ -13,7 +13,6 @@ object SubscriptionEntitiesMapper {
      * Функция для преобразования Subscription в SubscriptionEntity
      *
      * @param item параметры подписки
-     * @param iconId id иконки этой подписки
      * @return SubscriptionIconEntity
      * */
     fun subscriptionToSubscriptionEntity(item: Subscription): SubscriptionEntity {

@@ -11,8 +11,7 @@ import com.hocok.subscriptionmanager.R
 
 val NUNITO_FONT = FontFamily(listOf(
     Font(R.font.nunito_regular, weight = FontWeight.Normal),
-    Font(R.font.nunito_bold, weight = FontWeight.Bold),
-    Font(R.font.nunito_light, weight = FontWeight.Light),
+    Font(R.font.nunito_bold, weight = FontWeight.Bold)
 ))
 
 val SubscriptionTypography = Typography(

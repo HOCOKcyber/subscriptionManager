@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-import javax.inject.Inject
 
 @HiltViewModel(assistedFactory = CreateViewModel.Factory::class)
 class CreateViewModel @AssistedInject constructor(
@@ -58,7 +57,7 @@ class CreateViewModel @AssistedInject constructor(
             is CreateEvent.ChangeDate -> {
                 if (event.newPikedDateInMills != null)
                     _state.value = _state.value.copy(
-                        pikedDate = DateHelper.convertMillsToDate(event.newPikedDateInMills!!),
+                        pikedDate = DateHelper.convertMillsToDate(event.newPikedDateInMills),
                         pikedDateErrorResId = null
                     )
             }

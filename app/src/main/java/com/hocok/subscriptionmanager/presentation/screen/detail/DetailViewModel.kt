@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = DetailViewModel.Factory::class)
 class DetailViewModel @AssistedInject constructor(
-    private val getSubscriptionById: GetSubscriptionById,
+    getSubscriptionById: GetSubscriptionById,
     private val deleteSubscriptionById: DeleteSubscriptionById,
     @Assisted private val subscriptionId: Int,
 ): ViewModel() {

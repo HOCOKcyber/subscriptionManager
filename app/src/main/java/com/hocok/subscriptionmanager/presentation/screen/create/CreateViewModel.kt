@@ -56,10 +56,11 @@ class CreateViewModel @AssistedInject constructor(
                 _state.value = _state.value.copy(cost = event.newCost, costErrorResId = null)
             }
             is CreateEvent.ChangeDate -> {
-                _state.value = _state.value.copy(
-                    pikedDate = DateHelper.convertMillsToDate(event.newPikedDateInMills!!),
-                    pikedDateErrorResId = null
-                )
+                if (event.newPikedDateInMills != null)
+                    _state.value = _state.value.copy(
+                        pikedDate = DateHelper.convertMillsToDate(event.newPikedDateInMills!!),
+                        pikedDateErrorResId = null
+                    )
             }
             is CreateEvent.ChangePeriod -> {
                 _state.value = _state.value.copy(period = event.newPeriod)
@@ -73,7 +74,7 @@ class CreateViewModel @AssistedInject constructor(
                 when(validationResult){
                     is CreateStateDataValidationResult.Success -> {
                         viewModelScope.launch {
-                            saveSubscription(listOf(mapper.mapToSubscription(_state.value)))
+                            saveSubscription(listOf(validationResult.validSubscription))
                             _state.value = _state.value.copy(shouldBack = true)
                         }
                     }

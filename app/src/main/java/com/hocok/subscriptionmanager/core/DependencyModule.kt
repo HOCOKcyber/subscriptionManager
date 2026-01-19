@@ -6,6 +6,7 @@ import com.hocok.subscriptionmanager.data.SubscriptionDao
 import com.hocok.subscriptionmanager.data.SubscriptionDb
 import com.hocok.subscriptionmanager.domain.repository.DbRepository
 import com.hocok.subscriptionmanager.domain.usecase.CreateStateDataValidation
+import com.hocok.subscriptionmanager.domain.usecase.DeleteSubscriptionById
 import com.hocok.subscriptionmanager.domain.usecase.GetAllSubscription
 import com.hocok.subscriptionmanager.domain.usecase.GetMonthlyAmount
 import com.hocok.subscriptionmanager.domain.usecase.GetSubscriptionById
@@ -83,6 +84,14 @@ class DependencyModule {
         repository: DbRepository
     ): GetSubscriptionById {
         return GetSubscriptionById(repository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDeleteSubscriptionByIdUseCase(
+        repository: DbRepository
+    ): DeleteSubscriptionById {
+        return DeleteSubscriptionById(repository)
     }
 
     @Provides

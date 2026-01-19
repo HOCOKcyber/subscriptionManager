@@ -14,18 +14,24 @@ class DbRepositoryImp(
         return dao.getAllSubscription()
     }
 
-    override fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon> {
+    override fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon?> {
         return dao.getSubscriptionById(id)
     }
 
 //    ВСТАВКА
 
-    override suspend fun insertSubscriptions(subscriptions: List<SubscriptionEntity>) {
+    override suspend fun insertSubscriptions(subscriptions: List<SubscriptionEntity>): List<Long> {
         return dao.insertSubscriptions(subscriptions)
     }
 
-    override suspend fun insertSubscriptionIcons(icons: List<SubscriptionIconEntity>): List<Long> {
-        return dao.insertSubscriptionIcons(icons)
+    override suspend fun insertSubscriptionIcons(icons: List<SubscriptionIconEntity>) {
+        dao.insertSubscriptionIcons(icons)
+    }
+
+//    УДАЛЕНИЕ
+
+    override suspend fun deleteSubscriptionById(id: Int) {
+        dao.deleteSubscriptionById(id)
     }
 
 //    БИЗНЕС ЛОГИКА

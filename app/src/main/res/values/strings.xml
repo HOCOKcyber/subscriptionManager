@@ -36,4 +36,5 @@
     <string name="need_fill_category">Необходимо заполнить категорию</string>
     <string name="cost_error_format">Неверный ввод стоимости</string>
     <string name="need_choose_date">Необходимо выбрать дату</string>
+    <string name="delete">Удалить</string>
 </resources>

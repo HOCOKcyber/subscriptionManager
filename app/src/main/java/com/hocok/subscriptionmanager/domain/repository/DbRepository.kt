@@ -7,10 +7,12 @@ import kotlinx.coroutines.flow.Flow
 
 interface DbRepository {
     fun getSubscriptions(): Flow<List<SubscriptionWithIcon>>
-    fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon>
+    fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon?>
 
-    suspend fun insertSubscriptions(subscriptions: List<SubscriptionEntity>)
-    suspend fun insertSubscriptionIcons(icons: List<SubscriptionIconEntity>): List<Long>
+    suspend fun insertSubscriptions(subscriptions: List<SubscriptionEntity>): List<Long>
+    suspend fun insertSubscriptionIcons(icons: List<SubscriptionIconEntity>)
+
+    suspend fun deleteSubscriptionById(id: Int)
 
     fun getUpcomingPayments(): Flow<List<SubscriptionWithIcon>>
     fun getMonthlyAmounts(startMonthMils: Long, endMonthMils: Long): Flow<Double>

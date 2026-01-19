@@ -13,9 +13,9 @@ class GetSubscriptionById(
     private val repository: DbRepository,
     private val entityMapper: SubscriptionEntitiesMapper = SubscriptionEntitiesMapper,
 ) {
-    operator fun invoke(id: Int): Flow<Subscription>{
+    operator fun invoke(id: Int): Flow<Subscription?>{
         return repository.getSubscriptionById(id).map {
-            subs -> entityMapper.subscriptionFromSubscriptionWithIcon(subs)
+            subs -> subs?.let{entityMapper.subscriptionFromSubscriptionWithIcon(subs) }
         }
     }
 }

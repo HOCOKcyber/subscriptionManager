@@ -36,6 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.Subscription
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionCard
@@ -49,7 +50,7 @@ fun HomePage(
     toDetail: (id: Int) -> Unit,
 ){
     val viewmodel = hiltViewModel<HomeViewModel>()
-    val state by viewmodel.state.collectAsState()
+    val state by viewmodel.state.collectAsStateWithLifecycle()
 
     HomePageWrapper(
         state = state,
@@ -116,7 +117,7 @@ private fun HomeContent(
     LazyColumn(
         modifier = Modifier
             .padding(innerPadding)
-            .padding(horizontal = 24.dp)
+            .padding(horizontal = 16.dp)
     ) {
         item{
             MonthlyAmountCard(

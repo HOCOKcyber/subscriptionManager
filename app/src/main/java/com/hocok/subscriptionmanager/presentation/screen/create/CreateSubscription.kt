@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.DateHelper
 import com.hocok.subscriptionmanager.domain.model.Displayable
@@ -60,16 +61,12 @@ fun CreateSubscription(
     onBack: () -> Unit,
     id: Int? = null,
 ) {
-    val viewModel = hiltViewModel<CreateViewModel>()
-    val state by viewModel.state.collectAsState()
+    val viewModel = hiltViewModel<CreateViewModel, CreateViewModel.Factory>{factory ->
+        factory.create(id)
+    }
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     if (state.shouldBack) onBack()
-
-    id?.let {
-        LaunchedEffect(true) {
-            viewModel.event(CreateEvent.LoadSubscriptionById(it))
-        }
-    }
 
     val titleTopBar = stringResource(
         id?.let { R.string.edit } ?: R.string.create_subscription
@@ -107,10 +104,11 @@ private fun CreateSubscriptionContent(
                 onBack = onBack,
                 title = titleTopBar
             )
-        }
+        },
     ) {innerPadding ->
         Column(
             modifier = Modifier.padding(innerPadding)
+                .padding(horizontal = 16.dp)
         ) {
             val paddingModifier = Modifier.padding(bottom = 16.dp)
                 .fillMaxWidth()
@@ -120,7 +118,7 @@ private fun CreateSubscriptionContent(
                 onValueChange = onChangeCategory,
                 placeHolder = stringResource(R.string.enter_category),
                 errorTextResId = state.categoryErrorResId,
-                modifier = paddingModifier
+                modifier = Modifier.fillMaxWidth()
             )
 
             CreateTextField(
@@ -129,7 +127,7 @@ private fun CreateSubscriptionContent(
                 placeHolder = stringResource(R.string.enter_coast),
                 errorTextResId = state.costErrorResId,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                modifier = paddingModifier
+                modifier = Modifier.fillMaxWidth()
             )
 
             PropertyItem(
@@ -168,7 +166,8 @@ private fun CreateSubscriptionContent(
             Spacer(Modifier.weight(1f))
             ActiveButton(
                 onClick = onSave,
-                title = stringResource(R.string.save)
+                title = stringResource(R.string.save),
+                modifier = Modifier.padding(bottom = 8.dp)
             )
         }
     }

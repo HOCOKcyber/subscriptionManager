@@ -16,7 +16,7 @@ object SubscriptionEntitiesMapper {
      * @param iconId id иконки этой подписки
      * @return SubscriptionIconEntity
      * */
-    fun subscriptionToSubscriptionEntity(item: Subscription, iconId: Int): SubscriptionEntity {
+    fun subscriptionToSubscriptionEntity(item: Subscription): SubscriptionEntity {
         return with(item){
             SubscriptionEntity(
                 id = id,
@@ -26,7 +26,6 @@ object SubscriptionEntitiesMapper {
                 nextPayment = DateHelper.convertDateToMills(nextPaymentDate),
                 period = period,
                 reminder = reminder,
-                iconId = iconId,
             )
         }
     }
@@ -37,12 +36,13 @@ object SubscriptionEntitiesMapper {
      * @param icon иконка
      * @return SubscriptionIconEntity
      * */
-    fun iconToIconEntity(icon: SubscriptionIcon): SubscriptionIconEntity {
+    fun iconToIconEntity(icon: SubscriptionIcon, subscriptionId: Int): SubscriptionIconEntity {
         return with(icon){
             when(this){
                 is SubscriptionIcon.StandardIcon -> {
                     SubscriptionIconEntity(
                         id = id,
+                        subscriptionId = subscriptionId,
                         type = SubscriptionIconEntity.Companion.IconType.STANDARD,
                         resId = resId
                     )
@@ -50,6 +50,7 @@ object SubscriptionEntitiesMapper {
                 is SubscriptionIcon.GenerateIcon -> {
                     SubscriptionIconEntity(
                         id = id,
+                        subscriptionId = subscriptionId,
                         type = SubscriptionIconEntity.Companion.IconType.GENERATE,
                         letter = letter.toString(),
                         background = background

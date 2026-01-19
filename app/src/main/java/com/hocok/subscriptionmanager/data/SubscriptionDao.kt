@@ -1,6 +1,7 @@
 package com.hocok.subscriptionmanager.data
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -19,13 +20,16 @@ interface SubscriptionDao {
 
     @Transaction
     @Query("SELECT * FROM subscriptionentity WHERE id = :id")
-    fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon>
+    fun getSubscriptionById(id: Int): Flow<SubscriptionWithIcon?>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertSubscriptions(subscription: List<SubscriptionEntity>)
+    suspend fun insertSubscriptions(subscription: List<SubscriptionEntity>): List<Long>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertSubscriptionIcons(icon: List<SubscriptionIconEntity>): List<Long>
+    suspend fun insertSubscriptionIcons(icon: List<SubscriptionIconEntity>)
+
+    @Query("DELETE FROM SubscriptionEntity WHERE id = :id")
+    suspend fun deleteSubscriptionById(id: Int)
 
     @Transaction
     @Query("""

@@ -16,11 +16,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.DateHelper
 import com.hocok.subscriptionmanager.domain.model.SubscriptionIcon
@@ -39,17 +41,20 @@ fun DetailSubscription(
     onBack: () -> Unit,
     id: Int,
 ){
-    val viewModel: DetailViewModel = hiltViewModel()
-    val state by viewModel.state.collectAsState()
+    val viewModel = hiltViewModel<DetailViewModel, DetailViewModel.Factory>{ factory ->
+        factory.create(id)
+    }
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(true) {
-        viewModel.event(DetailEvent.LoadSubscriptionById(id))
+    LaunchedEffect(Unit) {
+        viewModel.navigationBackEvent.collect { if (it) onBack() }
     }
 
     DetailSubscriptionContent(
         state = state,
         onBack = onBack,
-        toEdit = toEdit
+        toEdit = toEdit,
+        onDelete = {viewModel.event(DetailEvent.DeleteSubscription(id))}
     )
 }
 
@@ -58,10 +63,13 @@ private fun DetailSubscriptionContent(
     state: DetailState,
     toEdit: () -> Unit,
     onBack: () -> Unit,
+    onDelete: () -> Unit,
 ){
-    Scaffold {innerPadding ->
+    Scaffold(
+    ) {innerPadding ->
         Column(
             modifier = Modifier.padding(innerPadding)
+                .padding(horizontal = 16.dp)
         ) {
             BackButton(
                 onBack = onBack,
@@ -82,7 +90,15 @@ private fun DetailSubscriptionContent(
             Spacer(Modifier.weight(1f))
             ActiveButton(
                 onClick = toEdit,
-                title = stringResource(R.string.edit)
+                title = stringResource(R.string.edit),
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+            ActiveButton(
+                onClick = onDelete,
+                title = stringResource(R.string.delete),
+                containerColor = MaterialTheme.colorScheme.errorContainer,
+                textColor = MaterialTheme.colorScheme.onErrorContainer,
+                modifier = Modifier.padding(bottom = 8.dp)
             )
         }
     }
@@ -181,10 +197,11 @@ private fun DetailSubscriptionPreview(){
         DetailSubscriptionContent(
             toEdit = {},
             onBack = {},
+            onDelete = {},
             state = DetailState(
                 category = "Category",
                 lastPayment = nowDate,
-                nextPayment = nextDate
+                nextPayment = nextDate,
             )
         )
     }

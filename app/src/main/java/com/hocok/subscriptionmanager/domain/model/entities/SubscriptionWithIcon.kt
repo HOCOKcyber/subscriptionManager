@@ -8,8 +8,8 @@ data class SubscriptionWithIcon(
     val subscription: SubscriptionEntity,
 
     @Relation(
-        parentColumn = "iconId",
-        entityColumn = "id"
+        parentColumn = "id",
+        entityColumn = "subscriptionId"
     )
     val icon: SubscriptionIconEntity
 )

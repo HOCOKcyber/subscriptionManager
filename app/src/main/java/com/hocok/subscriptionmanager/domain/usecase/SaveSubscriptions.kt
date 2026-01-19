@@ -10,15 +10,15 @@ class SaveSubscriptions(
 ) {
     suspend operator fun invoke(subs: List<Subscription>){
 
-        val iconEntities = subs.map{ sub -> entityMapper.iconToIconEntity(sub.icon) }
-        val iconId = repository.insertSubscriptionIcons(iconEntities).map { it.toInt() }
-
-        val subEntities = subs.mapIndexed { i, sub ->
-            entityMapper.subscriptionToSubscriptionEntity(sub, iconId[i])
+        val subEntities = subs.map { sub ->
+            entityMapper.subscriptionToSubscriptionEntity(sub)
         }
+        val subIds =  repository.insertSubscriptions(subEntities).map { it.toInt() }
 
-
-        repository.insertSubscriptions(subEntities)
+        val iconEntities = subs.mapIndexed{ i, sub ->
+            entityMapper.iconToIconEntity(sub.icon, subIds[i])
+        }
+        repository.insertSubscriptionIcons(iconEntities)
     }
 }
 

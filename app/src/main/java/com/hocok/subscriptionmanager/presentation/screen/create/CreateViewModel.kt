@@ -1,6 +1,5 @@
 package com.hocok.subscriptionmanager.presentation.screen.create
 
-import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hocok.subscriptionmanager.domain.model.DateHelper
@@ -11,23 +10,42 @@ import com.hocok.subscriptionmanager.domain.usecase.CreateStateDataValidation
 import com.hocok.subscriptionmanager.domain.usecase.CreateStateDataValidationResult
 import com.hocok.subscriptionmanager.domain.usecase.GetSubscriptionById
 import com.hocok.subscriptionmanager.domain.usecase.SaveSubscriptions
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
 
-@HiltViewModel
-class CreateViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = CreateViewModel.Factory::class)
+class CreateViewModel @AssistedInject constructor(
     private val saveSubscription: SaveSubscriptions,
     private val getSubscriptionById: GetSubscriptionById,
     private val dataValidation: CreateStateDataValidation = CreateStateDataValidation(),
+    @Assisted private val subscriptionId: Int?
 ): ViewModel() {
+
+    @AssistedFactory
+    interface Factory{
+        fun create(subscriptionId: Int?): CreateViewModel
+    }
+
     private val mapper = CreateStateMapper
 
-    private val _state = MutableStateFlow(CreateState())
+    private val _state = MutableStateFlow( CreateState())
     val state = _state.asStateFlow()
+
+    init {
+        if (subscriptionId != null)
+            viewModelScope.launch {
+                val subscription = getSubscriptionById(subscriptionId).first()
+                _state.value = subscription?.let {  mapper.mapFromSubscription(it) } ?: CreateState()
+            }
+    }
 
     fun event(event: CreateEvent){
         when(event){
@@ -69,16 +87,6 @@ class CreateViewModel @Inject constructor(
                 }
 
             }
-
-//            Если это edit, а не create
-            is CreateEvent.LoadSubscriptionById -> {
-
-                viewModelScope.launch {
-                    getSubscriptionById(event.id).collect {
-                        _state.value = mapper.mapFromSubscription(it)
-                    }
-                }
-            }
         }
     }
 }
@@ -103,6 +111,5 @@ sealed class CreateEvent(){
     data class ChangeCoast(val newCost: String): CreateEvent()
     data class ChangePeriod(val newPeriod: SubscriptionPeriod): CreateEvent()
     data class ChangeReminder(val newReminder: SubscriptionReminder): CreateEvent()
-    data class LoadSubscriptionById(val id: Int): CreateEvent()
     object OnSave : CreateEvent()
 }

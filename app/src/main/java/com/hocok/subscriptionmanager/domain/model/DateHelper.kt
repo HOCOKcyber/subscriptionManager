@@ -9,7 +9,7 @@ import java.time.temporal.ChronoUnit
 object DateHelper {
     fun convertMillsToDate(mills: Long): LocalDate =
         Instant.ofEpochMilli(mills)
-            .atZone(ZoneId.systemDefault())  // или конкретный ZoneId
+            .atZone(ZoneId.systemDefault())
             .toLocalDate()
 
     fun convertDateToMills(date: LocalDate) =

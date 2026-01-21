@@ -38,4 +38,8 @@
     <string name="need_choose_date">Необходимо выбрать дату</string>
     <string name="delete">Удалить</string>
     <string name="need_fill_cost">Необходимо заполнить стоимость</string>
+    <string name="remind_notification_text">Напоминаем про оплату следующих подписок: %s</string>
+    <string name="today_notification_text">Сегодня спишется оплата на сумму %d за следующие подписки: %s</string>
+    <string name="paying_today_subscriptions">Оплата подписок на сегодня</string>
+    <string name="subscription_reminder_notification">Напоминание о подписках</string>
 </resources>

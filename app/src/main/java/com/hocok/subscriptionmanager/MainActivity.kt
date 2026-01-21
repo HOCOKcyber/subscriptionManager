@@ -13,7 +13,6 @@ import com.hocok.subscriptionmanager.service.DailyPaymentCheckWorker
 import dagger.hilt.android.AndroidEntryPoint
 import java.time.Duration
 import java.time.LocalDateTime
-import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 
 @AndroidEntryPoint
@@ -34,7 +33,7 @@ class MainActivity : ComponentActivity() {
             .withMinute(0)
 
         timeAtSeven =
-            if (now > timeAtSeven) timeAtSeven.plusDays(1)
+            if (now >= timeAtSeven) timeAtSeven.plusDays(1)
             else timeAtSeven
 
         val delay = Duration.between(now, timeAtSeven).toMillis()
@@ -42,7 +41,7 @@ class MainActivity : ComponentActivity() {
         val dailyPaymentCheckWorkerRequest =
             PeriodicWorkRequestBuilder<DailyPaymentCheckWorker>(
                 24, TimeUnit.HOURS,
-                23, TimeUnit.HOURS
+                1, TimeUnit.HOURS
             )
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
             .build()

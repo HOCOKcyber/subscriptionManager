@@ -1,9 +1,10 @@
-package com.hocok.subscriptionmanager.data
+package com.hocok.subscriptionmanager.data.db
 
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.hocok.subscriptionmanager.core.SUBSCRIPTION_DATABASE_NAME
 import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionEntity
 import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionIconEntity
 
@@ -16,8 +17,6 @@ abstract class SubscriptionDb: RoomDatabase() {
     abstract fun getDao(): SubscriptionDao
 
     companion object{
-        const val SUBSCRIPTION_DATABASE_NAME = "SubscriptionDatabase"
-
         private val instance: SubscriptionDb? = null
         fun getInstance(context: Context) = instance ?:
                     Room.databaseBuilder(

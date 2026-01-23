@@ -1,5 +1,6 @@
 package com.hocok.subscriptionmanager.presentation.components
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -47,18 +48,21 @@ fun UpcomingSubscriptionCard(
                     Text(
                         text = stringResource(R.string.currency, subscription.cost),
                         style = MaterialTheme.typography.titleMedium,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Text(
                         text = stringResource(R.string.period_string, stringResource(subscription.period.displayResId)),
-                        style = MaterialTheme.typography.bodyMedium
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                 }
             }
             Text(
                 text = subscription.category,
                 style = MaterialTheme.typography.titleMedium,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = stringResource(
@@ -66,12 +70,23 @@ fun UpcomingSubscriptionCard(
                     subscription.nextPaymentInDay
                 ),
                 style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
             )
         }
     }
 }
 
-@Preview
+@Preview(
+    name = "lightTheme"
+)
+@Preview(
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    name = "darkTheme"
+)
+@Preview(
+    locale="en",
+    name = "english"
+)
 @Composable
 private fun UpcomingSubscriptionCardPreview(){
     SubscriptionManagerTheme {

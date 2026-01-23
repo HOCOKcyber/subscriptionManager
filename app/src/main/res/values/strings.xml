@@ -22,7 +22,6 @@
     <string name="create_subscription">Создание новой подписки</string>
     <string name="save">Сохранить</string>
     <string name="cancel">Закрыть</string>
-    <string name="ok">Сохранить</string>
     <string name="monthly_amount">Общая сумма за этот месяц</string>
     <string name="date_last_payment">Дата последней оплаты</string>
     <string name="date_next_payment">Дата следующей оплаты</string>
@@ -36,10 +35,17 @@
     <string name="need_fill_category">Необходимо заполнить категорию</string>
     <string name="cost_error_format">Неверный ввод стоимости</string>
     <string name="need_choose_date">Необходимо выбрать дату</string>
-    <string name="delete">Удалить</string>
     <string name="need_fill_cost">Необходимо заполнить стоимость</string>
+    <string name="delete">Удалить</string>
     <string name="remind_notification_text">Напоминаем про оплату следующих подписок: %s</string>
     <string name="today_notification_text">Сегодня спишется оплата на сумму %d за следующие подписки: %s</string>
     <string name="paying_today_subscriptions">Оплата подписок на сегодня</string>
     <string name="subscription_reminder_notification">Напоминание о подписках</string>
+    <string name="change_theme">Изменить тему</string>
+    <string name="change_locale">Изменить язык</string>
+    <string name="ligth_theme">Светлая</string>
+    <string name="dark_theme">Темная</string>
+    <string name="english_language">English</string>
+    <string name="russian_language">Русский</string>
+    <string name="reboot_app">Перезагрузите приложение</string>
 </resources>

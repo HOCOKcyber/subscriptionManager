@@ -1,5 +1,6 @@
 package com.hocok.subscriptionmanager.presentation.screen.create
 
+import android.content.res.Configuration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -301,7 +302,7 @@ private fun DatePickerModal(
                     onConfirm(datePickerState.selectedDateMillis)
                     showModal = false
                 }) {
-                    Text(text = stringResource(R.string.ok))
+                    Text(text = stringResource(R.string.save))
                 }
             },
             dismissButton = {
@@ -318,7 +319,7 @@ private fun DatePickerModal(
         }
 }
 
-// Принимает список значений в виде stringRes (int)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun <T: Displayable> DropdownPicker(
@@ -382,7 +383,20 @@ private fun <T: Displayable> DropdownPicker(
     }
 }
 
-@Preview
+@Preview(
+    showBackground = true,
+    name = "defaultLightTheme"
+)
+@Preview(
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    showBackground = true,
+    name = "defaultDarkTheme"
+)
+@Preview(
+    showBackground = true,
+    locale = "en",
+    name = "EnglishLightTheme"
+)
 @Composable
 private fun CreateSubscriptionPreview(){
     SubscriptionManagerTheme {

@@ -20,7 +20,7 @@ class HomeViewModel @Inject constructor(
     private val getMonthlyAmount: GetMonthlyAmount,
 ): ViewModel() {
 
-    private val _state = MutableStateFlow<HomeState>(HomeState.Loading)
+    private val _state = MutableStateFlow<HomeState>(HomeState.EmptyDB)
     val state = _state.asStateFlow()
 
     init {
@@ -51,7 +51,6 @@ class HomeViewModel @Inject constructor(
 }
 
 sealed class HomeState{
-    object Loading: HomeState()
     object EmptyDB: HomeState()
     data class HomeContent(
         val allSubscription: List<Subscription>,

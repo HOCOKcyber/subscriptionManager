@@ -1,4 +1,4 @@
-package com.hocok.subscriptionmanager.data
+package com.hocok.subscriptionmanager.data.db
 
 import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionEntity
 import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionIconEntity
@@ -6,7 +6,7 @@ import com.hocok.subscriptionmanager.domain.model.entities.SubscriptionWithIcon
 import com.hocok.subscriptionmanager.domain.repository.DbRepository
 import kotlinx.coroutines.flow.Flow
 
-class DbRepositoryImp(
+class dbRepositoryImp(
     private val dao: SubscriptionDao
 ): DbRepository {
 //    ПОЛУЧЕНИЕ

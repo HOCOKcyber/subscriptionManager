@@ -1,14 +1,17 @@
 package com.hocok.subscriptionmanager.presentation.screen.home
 
+import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -28,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -38,6 +42,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.domain.model.Subscription
+import com.hocok.subscriptionmanager.presentation.components.SubscriptionBottomBar
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionCard
 import com.hocok.subscriptionmanager.presentation.components.UpcomingSubscriptionCard
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
@@ -47,6 +52,7 @@ import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 fun HomePage(
     toCreateSubscription: () -> Unit,
     toDetail: (id: Int) -> Unit,
+    toSetting: () -> Unit,
 ){
     val viewmodel = hiltViewModel<HomeViewModel>()
     val state by viewmodel.state.collectAsStateWithLifecycle()
@@ -54,7 +60,8 @@ fun HomePage(
     HomePageWrapper(
         state = state,
         toDetail = toDetail,
-        toCreateSubscription = toCreateSubscription
+        toCreateSubscription = toCreateSubscription,
+        toSetting = toSetting
     )
 }
 
@@ -63,16 +70,23 @@ private fun HomePageWrapper(
     state: HomeState,
     toDetail: (id: Int) -> Unit,
     toCreateSubscription: () -> Unit,
+    toSetting: () -> Unit,
 ){
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         floatingActionButton = {
             SubscriptionFloatingButton(toCreateSubscription)
+        },
+        bottomBar = {
+            SubscriptionBottomBar(
+                toHome = {},
+                toSetting = toSetting
+            )
         }
     ) { innerPadding ->
 
         when(state){
-            is HomeState.Loading, is HomeState.EmptyDB -> {
+            is HomeState.EmptyDB -> {
                 EmptyHome()
             }
             is HomeState.HomeContent -> {
@@ -192,11 +206,13 @@ private fun MonthlyAmountCard(
                 text = amount.toString(),
                 style = MaterialTheme.typography.headlineMedium,
                 fontSize = 24.sp,
-                modifier = Modifier.padding(bottom = 8.dp)
+                modifier = Modifier.padding(bottom = 8.dp),
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = stringResource(R.string.monthly_amount),
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -222,7 +238,21 @@ private fun SubscriptionFloatingButton(
     }
 }
 
-@Preview
+@Preview(
+    showBackground = true,
+    heightDp = 1700,
+    name = "defaultLightTheme"
+)
+@Preview(
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    heightDp = 1700,
+    name = "defaultDarkTheme"
+)
+@Preview(
+    heightDp = 1700,
+    locale = "en",
+    name = "EnglishLightTheme"
+)
 @Composable
 private fun HomePagePreview(){
     SubscriptionManagerTheme {
@@ -232,10 +262,24 @@ private fun HomePagePreview(){
             monthlyAmount = 1400.0
         )
         val homeWithoutContent = HomeState.EmptyDB
-        HomePageWrapper(
-            toCreateSubscription = {},
-            toDetail = {},
-            state = homeWithoutContent
-        )
+        Column{
+            Box(modifier = Modifier.height(850.dp)) {
+                HomePageWrapper(
+                    toCreateSubscription = {},
+                    toDetail = {},
+                    state = homeWithoutContent,
+                    toSetting = {}
+                )
+            }
+            Box(Modifier.height(16.dp).fillMaxWidth().background(Color.Green))
+            Box(modifier = Modifier.height(850.dp)) {
+                HomePageWrapper(
+                    toCreateSubscription = {},
+                    toDetail = {},
+                    state = homeWithContent,
+                    toSetting = {}
+                )
+            }
+        }
     }
 }

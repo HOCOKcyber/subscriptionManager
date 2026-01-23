@@ -1,5 +1,6 @@
 package com.hocok.subscriptionmanager.presentation.components
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,7 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -50,10 +50,12 @@ fun SubscriptionCard(
                     modifier = Modifier.padding(bottom = 6.dp),
                     style = MaterialTheme.typography.titleMedium,
                     overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = stringResource(subscription.getTextIdNextPayment(), subscription.nextPaymentInDay),
                     style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
             Spacer(Modifier.weight(1f))
@@ -62,17 +64,29 @@ fun SubscriptionCard(
                     text = stringResource(R.string.currency, subscription.cost),
                     style = MaterialTheme.typography.titleMedium,
                     overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = stringResource(R.string.period_string, stringResource(subscription.period.displayResId)),
                     style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }
     }
 }
 
-@Preview
+@Preview(
+    name = "lightTheme"
+)
+@Preview(
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    name = "darkTheme"
+)
+@Preview(
+    locale="en",
+    name = "english"
+)
 @Composable
 private fun SubscriptionCardPreview(){
     SubscriptionManagerTheme {

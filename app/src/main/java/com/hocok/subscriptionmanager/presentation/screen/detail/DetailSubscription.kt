@@ -1,5 +1,6 @@
 package com.hocok.subscriptionmanager.presentation.screen.detail
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -63,8 +64,7 @@ private fun DetailSubscriptionContent(
     onBack: () -> Unit,
     onDelete: () -> Unit,
 ){
-    Scaffold(
-    ) {innerPadding ->
+    Scaffold{ innerPadding ->
         Column(
             modifier = Modifier.padding(innerPadding)
                 .padding(horizontal = 16.dp)
@@ -185,7 +185,20 @@ private fun DetailProperty(
     }
 }
 
-@Preview
+@Preview(
+    showBackground = true,
+    name = "defaultLightTheme"
+)
+@Preview(
+    uiMode = Configuration.UI_MODE_NIGHT_YES,
+    showBackground = true,
+    name = "defaultDarkTheme"
+)
+@Preview(
+    showBackground = true,
+    locale = "en",
+    name = "EnglishLightTheme"
+)
 @Composable
 private fun DetailSubscriptionPreview(){
     SubscriptionManagerTheme {

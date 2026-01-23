@@ -14,5 +14,5 @@ sealed class Route {
     data class Detail(val id: Int): Route(), NavKey
 
     @Serializable
-    object Error: Route(), NavKey
+    object Settings: Route(), NavKey
 }

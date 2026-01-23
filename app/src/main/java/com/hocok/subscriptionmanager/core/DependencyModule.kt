@@ -1,9 +1,16 @@
 package com.hocok.subscriptionmanager.core
 
 import android.content.Context
-import com.hocok.subscriptionmanager.data.DbRepositoryImp
-import com.hocok.subscriptionmanager.data.SubscriptionDao
-import com.hocok.subscriptionmanager.data.SubscriptionDb
+import android.content.SharedPreferences
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStoreFile
+import com.hocok.subscriptionmanager.data.datastore.DataStoreRepositoryImp
+import com.hocok.subscriptionmanager.data.db.dbRepositoryImp
+import com.hocok.subscriptionmanager.data.db.SubscriptionDao
+import com.hocok.subscriptionmanager.data.db.SubscriptionDb
+import com.hocok.subscriptionmanager.domain.repository.DataStoreRepository
 import com.hocok.subscriptionmanager.domain.repository.DbRepository
 import com.hocok.subscriptionmanager.domain.usecase.CreateStateDataValidation
 import com.hocok.subscriptionmanager.domain.usecase.DeleteSubscriptionById
@@ -43,7 +50,7 @@ class DependencyModule {
     fun provideRepository(
         dao: SubscriptionDao
     ): DbRepository{
-        return DbRepositoryImp(dao)
+        return dbRepositoryImp(dao)
     }
 
     @Provides
@@ -98,5 +105,34 @@ class DependencyModule {
     @Singleton
     fun provideCreateStateDataValidationUseCase(): CreateStateDataValidation {
         return CreateStateDataValidation()
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideDataStore(
+        @ApplicationContext context: Context
+    ): DataStore<Preferences> {
+        return PreferenceDataStoreFactory.create(
+            produceFile = {
+                context.preferencesDataStoreFile(DATA_STORE_NAME)
+            }
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideDataStoreRepository(
+        dataStore: DataStore<Preferences>
+    ): DataStoreRepository {
+        return DataStoreRepositoryImp(dataStore)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSharedPreferences(
+        @ApplicationContext context: Context
+    ): SharedPreferences {
+        return context.getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE)
     }
 }

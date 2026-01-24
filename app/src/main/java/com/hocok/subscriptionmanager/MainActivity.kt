@@ -52,7 +52,7 @@ class MainActivity : ComponentActivity() {
             SubscriptionManagerNavigator()
         }
 
-//       Обновнение в 6-7 утра
+//       Обновнение БД с 00:00 до 7 утра и уведомлений
         val now = LocalDateTime.now()
         var timeAtSeven = LocalDateTime.now()
             .withHour(7)
@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
         val dailyPaymentCheckWorkerRequest =
             PeriodicWorkRequestBuilder<DailyPaymentCheckWorker>(
                 24, TimeUnit.HOURS,
-                1, TimeUnit.HOURS
+                7, TimeUnit.HOURS
             )
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
             .build()

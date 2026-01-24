@@ -18,6 +18,9 @@ data class Subscription(
     val nextPaymentInDay: Int
         get() = DateHelper.calculateDaysBetweenTodayAndNextPayment(nextPaymentDate)
 
+    /**
+     * Конвертирует nextPaymentInDay в stringResId  для красивого вывода на экран
+     * */
     fun getTextIdNextPayment(): Int{
         return when(nextPaymentInDay){
             0 -> R.string.payment_today
@@ -26,6 +29,13 @@ data class Subscription(
         }
     }
 
+    /**
+    * Обновляет даты платежей:
+     * lastPaymentDate приравнивается к nextPaymentDate
+     * nextPaymentDate вычисляется с помощью периода
+     *
+     * @return Subscription с обновленной датой
+    * */
     fun updateDate() =
         copy(
             lastPaymentDate = nextPaymentDate,
@@ -33,6 +43,7 @@ data class Subscription(
         )
 
     companion object{
+//      Данные для preview
         val EXAMPLE_DATA = listOf<Subscription>(
             Subscription(id = 0, cost = 100.0, category = "Youtube Premium", icon = SubscriptionIcon.StandardIcon(_id = 0,R.drawable.icon_youtube),
                 period = SubscriptionPeriod.MONTH, lastPaymentDate = LocalDate.now(), reminder = SubscriptionReminder.DAY_BEFORE, nextPaymentDate = LocalDate.now().plusDays(1)),
@@ -42,6 +53,9 @@ data class Subscription(
     }
 }
 
+/**
+ * Интерфейс для enum классов, чтобы получать их stringResId представление
+ * */
 interface Displayable {
     @get:StringRes
     val displayResId: Int

@@ -7,7 +7,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.hocok.subscriptionmanager.data.datastore.DataStoreRepositoryImp
-import com.hocok.subscriptionmanager.data.db.dbRepositoryImp
+import com.hocok.subscriptionmanager.data.db.DbRepositoryImp
 import com.hocok.subscriptionmanager.data.db.SubscriptionDao
 import com.hocok.subscriptionmanager.data.db.SubscriptionDb
 import com.hocok.subscriptionmanager.domain.repository.DataStoreRepository
@@ -50,7 +50,7 @@ class DependencyModule {
     fun provideRepository(
         dao: SubscriptionDao
     ): DbRepository{
-        return dbRepositoryImp(dao)
+        return DbRepositoryImp(dao)
     }
 
     @Provides

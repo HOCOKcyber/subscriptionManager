@@ -6,6 +6,17 @@ import com.hocok.subscriptionmanager.domain.model.mappers.CreateStateMapper
 import com.hocok.subscriptionmanager.presentation.screen.create.CreateState
 import java.time.LocalDate
 
+/**
+ * Валидатор для CreateState
+ *
+ * Проверяет category на пустоту
+ *
+ * Проверяет cost на пустоту и верное написание
+ *
+ * Проверяет date на пустоту
+ *
+ * При успехе возвращает Subscription с исправленной датой
+ * */
 class CreateStateDataValidation {
 
     operator fun invoke(state: CreateState): CreateStateDataValidationResult{

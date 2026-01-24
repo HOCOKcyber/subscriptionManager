@@ -37,7 +37,7 @@
 
 ### Шаги установки
 
-[Скачать напрямую zip](https://github.com/HOCOKcyber/subscriptionManager/releases/tag/Releases)
+[Скачать apk напрямую](https://github.com/HOCOKcyber/subscriptionManager/releases/tag/Releases)
 
 или
 

@@ -20,7 +20,9 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.flow.first
 
-
+/**
+ *
+ * */
 @HiltWorker
 class DailyPaymentCheckWorker @AssistedInject constructor(
     @Assisted val appContext: Context,
@@ -33,10 +35,11 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
 //        Собираем данные
         val subscriptions = getAllSubscription().first()
 
+
+//        За один проход собираем подписки на сегодня, те, которые нужно обновить и о которых нужно напомнить
         val todaySubs = mutableSetOf<Subscription>()
         val needRemind = mutableSetOf<Subscription>()
         val updateSubs = mutableListOf<Subscription>()
-//        За один проход собираем подписки на сегодня и те, которые нужно обновить
         subscriptions.forEach { sub ->
             when{
                 sub.nextPaymentInDay == 0 -> todaySubs.add(sub)
@@ -65,6 +68,7 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
         val notificationManager = appContext.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.createNotificationChannel(mChannel)
 
+//        Создание Intent для захода в приложение по клику на уведомление
         val openAppIntent  = Intent(appContext, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
@@ -74,7 +78,7 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-//        Создание уведомлений
+//        Создание уведомления о подписках на сегодняшний день
         if (todaySubs.isNotEmpty()){
             val todayNotification = NotificationCompat.Builder(appContext, CHANNEL_ID).apply {
                 setSmallIcon(R.drawable.ic_launcher_foreground)
@@ -93,6 +97,7 @@ class DailyPaymentCheckWorker @AssistedInject constructor(
             notificationManager.notify(TODAY_NOTIFICATION_ID, todayNotification)
         }
 
+//        Создание уведомления о подписках, о которых нужно напомнить
         if (needRemind.isNotEmpty()){
             val remindNotification = NotificationCompat.Builder(appContext, CHANNEL_ID).apply {
                 setSmallIcon(R.drawable.ic_launcher_foreground)

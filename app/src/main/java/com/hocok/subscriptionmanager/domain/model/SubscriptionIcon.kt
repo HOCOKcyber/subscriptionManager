@@ -9,6 +9,7 @@ sealed class SubscriptionIcon(val id: Int){
     data class GenerateIcon(private val _id: Int, val letter: Char, val background: Int): SubscriptionIcon(_id)
 
     companion object{
+//      Базовые доступные иконки
         val availableIcons = mapOf(
             "money".toRegexWithIgnoreCase() to R.drawable.money,
             "vk".toRegexWithIgnoreCase() to R.drawable.icon_vk,
@@ -17,10 +18,15 @@ sealed class SubscriptionIcon(val id: Int){
             "spotify".toRegexWithIgnoreCase() to R.drawable.icon_spotify,
             "yandex".toRegexWithIgnoreCase() to R.drawable.icon_yandex_music
         )
+
+//      Доступные для генерации иконок цвета
         val availableColors = listOf<Int>(
             Color.RED, Color.YELLOW, Color.GREEN, Color.BLUE, Color.MAGENTA
         )
     }
 }
 
+/**
+ * Делает из строки Regex, чтобы искать вхождение этой подстроки в другой строке
+ * */
 fun String.toRegexWithIgnoreCase() = Regex(".*$this.*", RegexOption.IGNORE_CASE)

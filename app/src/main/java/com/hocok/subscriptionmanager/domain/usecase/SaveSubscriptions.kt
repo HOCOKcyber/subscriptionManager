@@ -4,6 +4,9 @@ import com.hocok.subscriptionmanager.domain.model.Subscription
 import com.hocok.subscriptionmanager.domain.model.mappers.SubscriptionEntitiesMapper
 import com.hocok.subscriptionmanager.domain.repository.DbRepository
 
+/**
+ * Usecase для сохранения списка Subscription в бд
+ * */
 class SaveSubscriptions(
     private val repository: DbRepository,
     private val entityMapper: SubscriptionEntitiesMapper = SubscriptionEntitiesMapper,

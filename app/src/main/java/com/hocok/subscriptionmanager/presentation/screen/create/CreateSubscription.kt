@@ -55,7 +55,10 @@ import com.hocok.subscriptionmanager.presentation.components.BackButton
 import com.hocok.subscriptionmanager.presentation.components.PropertyItem
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 
-
+/**
+ * Используется для создания Subscription
+ * или же для его редактирования, но для этого нужно id
+ * */
 @Composable
 fun CreateSubscription(
     onBack: () -> Unit,

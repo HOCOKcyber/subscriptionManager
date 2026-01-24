@@ -17,7 +17,7 @@ class NavigationViewModel @Inject constructor(
 
     val state = dataStoreRep.getPreference().map { preferences ->
         NavigationState(
-            isDarkTheme = preferences[IS_DARK_THEME] ?: false
+            isDarkTheme = preferences[IS_DARK_THEME] ?: true
         )
     }.stateIn(
         viewModelScope,
@@ -27,5 +27,5 @@ class NavigationViewModel @Inject constructor(
 }
 
 data class NavigationState(
-    val isDarkTheme: Boolean? = false
+    val isDarkTheme: Boolean? = true
 )

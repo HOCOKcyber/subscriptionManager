@@ -15,8 +15,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -28,7 +30,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,6 +51,7 @@ import com.hocok.subscriptionmanager.domain.model.Subscription
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionBottomBar
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionCard
 import com.hocok.subscriptionmanager.presentation.components.UpcomingSubscriptionCard
+import com.hocok.subscriptionmanager.presentation.navigation.Route
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 
 
@@ -72,6 +79,23 @@ private fun HomePageWrapper(
     toCreateSubscription: () -> Unit,
     toSetting: () -> Unit,
 ){
+//    Анимация bottomBar
+    val lazyState = rememberLazyListState()
+
+    val lastVisibleIndex = remember { mutableIntStateOf(0) }
+    val isShowBottom = remember { mutableStateOf(true) }
+
+    LaunchedEffect(lazyState.isScrollInProgress) {
+        if (lazyState.firstVisibleItemIndex < lastVisibleIndex.intValue){
+            isShowBottom.value = true
+        }
+        else if (lazyState.firstVisibleItemIndex > lastVisibleIndex.intValue){
+            isShowBottom.value = false
+        }
+
+        lastVisibleIndex.intValue = lazyState.firstVisibleItemIndex
+    }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         floatingActionButton = {
@@ -80,7 +104,9 @@ private fun HomePageWrapper(
         bottomBar = {
             SubscriptionBottomBar(
                 toHome = {},
-                toSetting = toSetting
+                toSetting = toSetting,
+                selectedRoute = Route.Home,
+                isShow = isShowBottom.value,
             )
         }
     ) { innerPadding ->
@@ -93,7 +119,8 @@ private fun HomePageWrapper(
                 HomeContent(
                     innerPadding = innerPadding,
                     state = state,
-                    toDetail = toDetail
+                    toDetail = toDetail,
+                    lazyState = lazyState
                 )
             }
         }
@@ -125,9 +152,11 @@ private fun EmptyHome(){
 private fun HomeContent(
     state: HomeState.HomeContent,
     toDetail: (id: Int) -> Unit,
+    lazyState: LazyListState,
     innerPadding: PaddingValues = PaddingValues(0.dp),
 ){
     LazyColumn(
+        state = lazyState,
         modifier = Modifier
             .padding(innerPadding)
             .padding(horizontal = 16.dp)
@@ -136,6 +165,8 @@ private fun HomeContent(
             MonthlyAmountCard(
                 amount = state.monthlyAmount
             )
+        }
+        item {
             Text(
                 text = stringResource(R.string.upcoming_payments),
                 modifier = Modifier.padding(bottom = 18.dp),
@@ -144,16 +175,19 @@ private fun HomeContent(
             )
             LazyRow(
                 modifier = Modifier.padding(bottom = 24.dp)
-            ){
-                items(state.upcomingPayments){
+            ) {
+                items(state.upcomingPayments) {
                     UpcomingSubscriptionCard(
                         it,
-                        modifier = Modifier.padding(end = 16.dp).clickable{
+                        modifier = Modifier.padding(end = 16.dp).clickable {
                             toDetail(it.id)
                         },
                     )
                 }
             }
+        }
+
+        item{
             Text(
                 text = stringResource(R.string.my_subscriptions),
                 modifier = Modifier.padding(bottom = 16.dp),
@@ -170,7 +204,6 @@ private fun HomeContent(
                 }
             )
         }
-
     }
 }
 
@@ -221,10 +254,11 @@ private fun MonthlyAmountCard(
 @Composable
 private fun SubscriptionFloatingButton(
     toCreateSubscription: () -> Unit,
+    modifier: Modifier = Modifier
 ){
     IconButton(
         onClick = toCreateSubscription,
-        modifier = Modifier.size(50.dp)
+        modifier = modifier.size(50.dp)
             .background(
                 color = MaterialTheme.colorScheme.primaryContainer,
                 shape = CircleShape

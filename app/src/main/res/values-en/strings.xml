@@ -49,4 +49,6 @@
     <string name="english_language">English</string>
     <string name="russian_language">Русский</string>
     <string name="reboot_app">Restart the app</string>
+    <string name="home">Home</string>
+    <string name="settings">Settings</string>
 </resources>

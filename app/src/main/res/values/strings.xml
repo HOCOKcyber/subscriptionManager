@@ -48,4 +48,6 @@
     <string name="english_language">English</string>
     <string name="russian_language">Русский</string>
     <string name="reboot_app">Перезагрузите приложение</string>
+    <string name="home">Главная</string>
+    <string name="settings">Настройки</string>
 </resources>

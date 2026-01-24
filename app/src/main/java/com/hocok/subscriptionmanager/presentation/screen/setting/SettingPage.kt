@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hocok.subscriptionmanager.R
 import com.hocok.subscriptionmanager.presentation.components.BackButton
 import com.hocok.subscriptionmanager.presentation.components.SubscriptionBottomBar
+import com.hocok.subscriptionmanager.presentation.navigation.Route
 import com.hocok.subscriptionmanager.presentation.theme.SubscriptionManagerTheme
 
 @Composable
@@ -61,7 +62,8 @@ private fun SettingPageContent(
         bottomBar = {
             SubscriptionBottomBar(
                 toHome = onBack,
-                toSetting = {}
+                toSetting = {},
+                selectedRoute = Route.Settings,
             )
         }
     ) {innerPadding ->

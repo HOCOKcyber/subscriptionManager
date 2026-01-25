@@ -7,6 +7,8 @@ import javax.inject.Inject
 
 /**
  * Usecase для получения общей цены подписок за месяц
+ *
+ * return Flow<Double>
  * */
 class GetMonthlyAmount @Inject constructor(
     private val repository: DbRepository

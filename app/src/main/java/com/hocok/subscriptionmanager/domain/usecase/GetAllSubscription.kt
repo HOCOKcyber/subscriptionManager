@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.map
 
 /**
  * Usecase для получения всех Subscription из БД
+ *
+ * return Flow<List<Subscription>>
  * */
 class GetAllSubscription(
     private val repository: DbRepository,

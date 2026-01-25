@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.map
 
 /**
  * Usecase для получения предстоящий подписок
+ *
+ * return Flow<List<Subscription>>
  * */
 class GetUpcomingSubscription @Inject constructor(
     private val repository: DbRepository,

@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.map
 
 /**
  * Usecase для получения Subscription по его id
+ *
+ * return Flow<Subscription?>
  * */
 class GetSubscriptionById(
     private val repository: DbRepository,

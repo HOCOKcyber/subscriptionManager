@@ -16,7 +16,7 @@ class SaveSubscriptions(
         val subEntities = subs.map { sub ->
             entityMapper.subscriptionToSubscriptionEntity(sub)
         }
-        val subIds =  repository.insertSubscriptions(subEntities).map { it.toInt() }
+        val subIds = repository.insertSubscriptions(subEntities).map { it.toInt() }
 
         val iconEntities = subs.mapIndexed{ i, sub ->
             entityMapper.iconToIconEntity(sub.icon, subIds[i])
